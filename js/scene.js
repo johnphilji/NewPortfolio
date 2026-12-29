@@ -6,7 +6,7 @@ import { shade } from './color.js';
 
 const MAX = 40, SPILL = 160, SPAN = 44, REACH = 15;
 // The light the page opens with: a wide chord, held still.
-const OPENING = [[69, 5], [72, 13], [74, 8.4], [76, 18], [79, 11], [81, 6.4], [83, 19], [86, 14], [89, 9], [91, 17]], OPENING_SMALL = [[60, 19], [62, 8.5], [64, 19], [67, 12], [69, 19], [71, 10]],
+const OPENING = [[69, 5], [72, 13], [74, 8.4], [76, 18], [79, 11], [81, 6.4], [83, 19], [86, 14], [88, 9], [91, 17]], OPENING_SMALL = [[60, 19], [62, 8.5], [64, 19], [67, 12], [69, 19], [71, 10]],
   OPENING_TALL = [[57, 12], [60, 19], [62, 8.5], [64, 18], [67, 11], [69, 19], [71, 9.5], [74, 19], [76, 13]]; // a tablet held upright
 
 export function scene(canvas, { calm }) {

@@ -31,21 +31,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav button{background:none;border:0;border-left:1px solid #150b1233;padding:0 0 0 20px;min-width:98px}
 
 /* the hero is a grand piano seen from the bench: words on the left of the black lacquer, light on the right */
-.hero{--keys:clamp(190px,31svh,400px);position:relative;min-height:max(100svh,560px);display:grid;grid-template-rows:1fr auto var(--keys);padding-top:56px;background:var(--lacquer);color:var(--ivory);overflow:clip}
+.hero{--keys:clamp(176px,30svh,400px);position:relative;min-height:max(100svh,560px);display:grid;grid-template-rows:1fr auto var(--keys);padding-top:56px;background:var(--lacquer);color:var(--ivory);overflow:clip}
 .hero>*{position:relative}
 .hero canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hero picture{display:contents}.hero source{display:none}
 .still{object-fit:cover;object-position:50% 100%}
 .hero canvas,#labels{opacity:0;transition:opacity .9s}
 .hero.drawn canvas,.hero.drawn #labels{opacity:1}
-.hero-text,.play{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gut);text-shadow:0 0 14px #08070ae6}
+.hero-text,.play{width:100%;max-width:max(1360px,min(94vw,1900px));margin-inline:auto;padding-inline:var(--gut);text-shadow:0 0 14px #08070ae6}
 .hero-text{align-self:center;display:grid;justify-items:start}
-.hero h1{font:900 min(14.5vw,17svh,210px)/.86 var(--display);font-stretch:88%;letter-spacing:-.035em;margin-left:-.035em;text-shadow:none}
-.word{display:flex}
+.hero h1{white-space:nowrap;font:900 min(10vw,18.5svh,176px)/.86 var(--display);font-stretch:88%;letter-spacing:-.035em;margin-left:-.035em;text-shadow:none}
 .hero b{font-weight:900;transition:color .5s}
-.lead{font-size:clamp(18px,min(1.75vw,3.2svh),27px);line-height:1.32;font-weight:500;max-width:min(25em,48vw);margin-top:clamp(14px,2.6svh,28px);text-wrap:pretty}
-.who{margin-top:8px;opacity:.82;text-wrap:pretty}
-.hero-text .links{margin-top:clamp(12px,2svh,22px)}
+.lead{font-size:clamp(18px,min(1.75vw,3.2svh),27px);line-height:1.32;font-weight:500;max-width:min(27em,50vw);margin-top:clamp(18px,3.4svh,40px);text-wrap:balance}
+.who{margin-top:10px;opacity:.82;text-wrap:pretty}
+.hero-text .links{margin-top:clamp(14px,2.6svh,30px)}
 .hero .btn{background:var(--ivory);color:var(--ink);box-shadow:0 5px 0 #9d9287;text-shadow:none}
 .hero .btn:hover{box-shadow:0 3px 0 #9d9287}
 .play{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:44px;padding-bottom:clamp(8px,2svh,22px)}
@@ -258,11 +257,12 @@ li:hover .head{scale:1.15}.on .head{scale:1.6}
 }
 /* Held upright, the first screen is a poster: the name across the full width, light behind it, keys in the middle, words underneath. */
 @media(max-width:900px) and (orientation:portrait){
-  .hero{--keys:clamp(158px,27svh,330px);--top:60px;min-height:100svh;grid-template-rows:auto minmax(86px,1fr) var(--keys) auto auto auto auto;padding:var(--top) 0 30px}
+  .hero{--keys:clamp(158px,27svh,330px);--top:74px;min-height:100svh;grid-template-rows:auto minmax(86px,1fr) var(--keys) auto auto auto auto;padding:var(--top) 0 30px}
   .hero canvas,.still{grid-row:1/4;grid-column:1;inset:calc(var(--top)*-1) 0 0;height:calc(100% + var(--top))}
   .hero-text{display:contents}
   .hero h1,.hero-text>p{position:relative;margin-inline:var(--gut);text-shadow:none}
   .hero h1{grid-row:1;font-size:calc((100vw - 2*var(--gut))/3.29);line-height:.83}
+  .hero h1 .word{display:flex}
   .hero h1 .word:first-child b{font-stretch:120%}
   .hero h1 .word:last-child b{font-stretch:130%}
   .stage{grid-row:3}
@@ -276,6 +276,6 @@ li:hover .head{scale:1.15}.on .head{scale:1.6}
 @media(max-height:480px) and (orientation:landscape){
   .hero{--keys:150px;min-height:430px;padding-top:52px}
   .who,.hero .play{display:none}
-  .hero h1{font-size:76px}
+  .hero h1{font-size:80px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
