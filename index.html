@@ -33,6 +33,7 @@
 
 <main>
 <section class="hero" id="top">
+  <picture><source media="(max-width:900px) and (orientation:portrait)" srcset="assets/img/still-tall.webp"><img class="still" src="assets/img/still-wide.webp" alt="" fetchpriority="high"></picture>
   <canvas id="piano" aria-label="A playable piano keyboard with beams of coloured light" role="img"></canvas>
   <div class="hero-text">
     <h1 aria-label="John Philji"><span class="word" aria-hidden="true"><b>J</b><b>o</b><b>h</b><b>n</b></span> <span class="word" aria-hidden="true"><b>P</b><b>h</b><b>i</b><b>l</b><b>j</b><b>i</b></span></h1>
@@ -95,9 +96,10 @@
 <section class="work" id="work">
   <div class="wrap work-head">
     <h2>One octave of work</h2>
-    <p>Twelve notes, twelve projects. Press a key.</p>
+    <p>Twelve notes, twelve projects. Press a key<span class="swipe">, or swipe</span>.</p>
   </div>
   <div class="felt" aria-hidden="true"></div>
+  <div class="index" id="index" role="group" aria-label="Pick a project"></div>
   <div class="octave" id="octave"></div>
 </section>
 
@@ -133,7 +135,7 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Got a problem worth a weekend?</h2>
+    <h2>Got a problem worth a&nbsp;weekend?</h2>
     <p class="mail"><a href="mailto:johnphilji@gmail.com">johnphilji<wbr>@gmail.com</a></p>
     <p class="big tune-ask">Or <a href="#top">play me something</a> and send the link.</p>
     <p class="links">

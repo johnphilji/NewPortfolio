@@ -13,7 +13,7 @@ function open() {
   return ctx;
 }
 // Browsers only allow sound after a touch or a key press. Take the first one, wherever it lands.
-const wake = () => { if (open() && ctx.state !== 'running') ctx.resume().then(() => { if (late && performance.now() - late[1] < 400) down(late[0], late[2]); late = null; }, () => {}); };
+const wake = () => { if (open() && ctx.state !== 'running') ctx.resume().then(() => { if (late && performance.now() - late[1] < 900) down(late[0], late[2]); late = null; }, () => {}); };
 for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown']) globalThis.addEventListener?.(e, wake, { passive: true, capture: true });
 
 export function load() {
@@ -28,6 +28,7 @@ export function load() {
 function fade(v, s) { const t = ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, s); v.src.stop(t + s * 7); }
 export function down(midi, gain = .9) {
   if (!on || !open()) return; load();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* only on iPhones: a key you press sounds even with the silent switch on */ }
   if (ctx.state !== 'running') { late = [midi, performance.now(), gain]; return; }
   const near = FIRST + Math.round((Math.max(FIRST, Math.min(LAST, midi)) - FIRST) / 3) * 3, tape = tapes.get(near), g = ctx.createGain(); let src;
   g.gain.value = gain; g.connect(out);

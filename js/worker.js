@@ -4,5 +4,5 @@ import { drive } from './drive.js';
 let run;
 onmessage = ({ data: [name, ...a] }) => {
   if (name !== 'start') return run?.(name, ...a);
-  try { run = drive(scene(...a), () => postMessage('drawn')); postMessage('ready'); } catch { postMessage('failed'); }
+  try { run = drive(() => scene(...a), a[0], () => postMessage('drawn'), () => postMessage('lost')); postMessage('ready'); } catch { postMessage('failed'); }
 };

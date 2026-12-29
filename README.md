@@ -33,7 +33,9 @@ python3 -m http.server 3000
 
 ## Keeping it fast
 
-The sound never waits for the picture. Recordings are decoded ahead of time, the key under your finger is found with a little arithmetic, and all the 3D drawing happens in a worker. Nothing is drawn while nobody is playing, and slower machines get a lighter picture automatically.
+The sound never waits for the picture. Recordings are decoded ahead of time, the key under your finger is found with a little arithmetic, and all the 3D drawing happens in a worker. Nothing is drawn while nobody is playing, and slower machines get a lighter picture automatically. A finished still (`assets/img/still-tall.webp`, `still-wide.webp`) shows from the first moment, and the live piano fades in over it.
+
+Phones have their own layout, in the `max-width: 900px` part of `css/style.css`. A finger that lands on the piano to scroll does not play a note.
 
 ## Publish it
 

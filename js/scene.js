@@ -1,12 +1,13 @@
 // The picture: a keyboard in front of black lacquer. Every note leaves a column of light standing in the polish,
 // which lets go when you lift your finger and floats up, so what you play is written on the wall.
-import { WebGLRenderer, Scene, PerspectiveCamera, Color, MeshStandardMaterial, ShaderMaterial, Mesh, InstancedMesh, InstancedBufferGeometry, InstancedBufferAttribute, DynamicDrawUsage, Matrix4, SpotLight, PMREMGenerator, Vector2, PCFShadowMap, PlaneGeometry, BoxGeometry, WebGLRenderTarget, DataTexture, FloatType, RGBAFormat, LinearFilter, AdditiveBlending, RoomEnvironment, RoundedBoxGeometry } from '../vendor/three.min.js';
+import { WebGLRenderer, Scene, PerspectiveCamera, Color, MeshStandardMaterial, ShaderMaterial, Mesh, InstancedMesh, InstancedBufferGeometry, InstancedBufferAttribute, DynamicDrawUsage, Matrix4, SpotLight, PMREMGenerator, Vector2, PCFShadowMap, PlaneGeometry, BoxGeometry, WebGLRenderTarget, DataTexture, DataUtils, HalfFloatType, RGBAFormat, LinearFilter, AdditiveBlending, RoomEnvironment, RoundedBoxGeometry } from '../vendor/three.min.js';
 import { view, LEN, BLEN, BACK } from './view.js';
 import { shade } from './color.js';
 
 const MAX = 40, SPILL = 160, SPAN = 44, REACH = 15;
 // The light the page opens with: a wide chord, held still.
-const OPENING = [[69, 5], [72, 13], [74, 8.4], [76, 18], [79, 11], [81, 6.4], [83, 19], [86, 14], [89, 9], [91, 17]], OPENING_SMALL = [[65, 4], [67, 11], [71, 16], [72, 7.5]];
+const OPENING = [[69, 5], [72, 13], [74, 8.4], [76, 18], [79, 11], [81, 6.4], [83, 19], [86, 14], [89, 9], [91, 17]], OPENING_SMALL = [[60, 19], [62, 8.5], [64, 19], [67, 12], [69, 19], [71, 10]],
+  OPENING_TALL = [[57, 12], [60, 19], [62, 8.5], [64, 18], [67, 11], [69, 19], [71, 9.5], [74, 19], [76, 13]]; // a tablet held upright
 
 export function scene(canvas, { calm }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -20,7 +21,7 @@ export function scene(canvas, { calm }) {
   room.add(sun, sun.target);
 
   // Coloured light that spills from the columns onto the keys, kept as one row of pixels along the keyboard.
-  const spill = new Float32Array(SPILL * 4), spillMap = new DataTexture(spill, SPILL, 1, RGBAFormat, FloatType);
+  const spill = new Float32Array(SPILL * 4), half = new Uint16Array(SPILL * 4), spillMap = new DataTexture(half, SPILL, 1, RGBAFormat, HalfFloatType); // phones can't blend between full floats
   spillMap.magFilter = spillMap.minFilter = LinearFilter;
   const spilled = (o) => { const m = new MeshStandardMaterial(o); m.onBeforeCompile = s => {
     s.uniforms.spill = { value: spillMap };
@@ -46,7 +47,7 @@ export function scene(canvas, { calm }) {
         vec2 s=gl_FragCoord.xy/res;float y=max(0.,p.y);
         vec3 lacquer=mix(vec3(.0012,.001,.0016),vec3(.0105,.0095,.0135),exp(-(p.x-5.)*(p.x-5.)*.006-(y-6.)*(y-6.)*.012));
         vec4 k=texture2D(keys,s);
-        vec3 col=lacquer+k.rgb*k.a*.4*exp(-y*.8)*(1.-.55*smoothstep(words.x+.1,words.x-.1,s.x));
+        vec3 col=lacquer+k.rgb*k.a*.4*exp(-y*.8)*(.45+.55*smoothstep(words.x-.1,words.x+.1,s.x));
         col+=texture2D(spill,vec2(p.x/${SPAN}.+.5,.5)).rgb*.05*exp(-y*.5);
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
@@ -74,8 +75,8 @@ export function scene(canvas, { calm }) {
         float grain=.86+.14*sin(x*34.+seed*40.)*sin(x*13.+seed*9.);
         float fall=exp(-y*.075),root=exp(-y*1.1)*step(span.x,.01);
         vec3 body=mix(c.rgb*c.rgb*1.25+c.rgb*.12,vec3(1.),.05*core+.26*root*core);
-        float a=(core*.95*grain+halo*.34)*head*tail*fall*(1.+.35*root)*smoothstep(2.1,1.3,abs(q.x));
-        vec2 s=gl_FragCoord.xy/res;a*=1.-.66*smoothstep(words.x+.1,words.x-.04,s.x)*smoothstep(words.y-.1,words.y+.03,s.y); // dimmer behind the words
+        float a=(core*.95*grain+halo*.34)*head*tail*fall*(1.+.35*root)*(1.-smoothstep(1.3,2.1,abs(q.x)));
+        vec2 s=gl_FragCoord.xy/res;a*=1.-.66*(1.-smoothstep(words.x-.04,words.x+.1,s.x))*smoothstep(words.y-.1,words.y+.03,s.y); // dimmer behind the words
         gl_FragColor=vec4(body*a*c.a,1.);
         #include <colorspace_fragment>
       }` });
@@ -100,7 +101,7 @@ export function scene(canvas, { calm }) {
     felt.name = 'felt'; felt.position.set(0, .5, -LEN / 2 - .02); felt.castShadow = true; room.add(bed, felt); moved = true;
   }
   function resize() {
-    scale = Math.min(dpr, [1.75, 1.25, 1, .7][quality]);
+    scale = Math.min(dpr, (V.small ? 2.5 : 1.35) * [1.3, 1, .75, .52][quality]);
     renderer.setPixelRatio(scale); renderer.setSize(V.w, V.h, false); res.set(Math.floor(V.w * scale), Math.floor(V.h * scale));
     mirror.setSize(Math.ceil(res.x / 2), Math.ceil(res.y / 2)); sun.castShadow = quality < 3; moved = awake = true;
   }
@@ -127,7 +128,7 @@ export function scene(canvas, { calm }) {
   function tick(t) {
     const real = Math.min(1, (t - last) / 1000); last = t;
     const idle = !columns.length && !keys.some(k => k.held);
-    if (idle && openingTo === 0 && t - quietAt > 5000) openingTo = 1; else if (!idle) quietAt = t;
+    if (idle && openingTo === 0 && t - quietAt > 2600) openingTo = 1; else if (!idle) quietAt = t;
     if (!awake || !V) return idle && openingTo === 1 && opening === 1 ? false : (awake = true);
     // A slow machine gets a lighter picture, decided within a few frames.
     if (real < .5 && quality < 3 && ++frames > 3) { spent += real; if (frames === 13) { if (spent / 10 > .026) { quality++; resize(); } frames = spent = 0; } }
@@ -144,7 +145,7 @@ export function scene(canvas, { calm }) {
       place.setXYZW(n, x, y0, y1, seed); tone.setXYZW(n++, lit.r, lit.g, lit.b, a);
       if (foot > .01) { const c = (x / SPAN + .5) * SPILL; for (let i = Math.max(0, c - 14 | 0); i < Math.min(SPILL, c + 15); i++) { const g = foot * Math.exp(-(((i + .5 - c) / 3.6) ** 2)) * .8; spill[i * 4] += lit.r * g; spill[i * 4 + 1] += lit.g * g; spill[i * 4 + 2] += lit.b * g; } }
     };
-    if (opening > 0) (V.small ? OPENING_SMALL : OPENING).forEach(([m, y], i) => {
+    if (opening > 0) (V.small ? OPENING_SMALL : words.x < 0 ? OPENING_TALL : OPENING).forEach(([m, y], i) => {
       const k = byMidi.get(m); if (!k) return; const rise = openingTo ? 0 : (1 - opening) * 5, e = opening * opening * (3 - 2 * opening);
       put(k.x, rise, y + rise, e * .8, k.lit, i * .37 % 1, e * .42 * (rise ? 0 : 1));
     });
@@ -156,6 +157,7 @@ export function scene(canvas, { calm }) {
       put(c.k.x, c.y0, c.y1, Math.max(0, Math.min(1, c.a * 1.3)) * 1.15, c.k.lit, c.seed, Math.max(0, 1 - c.y0 * .6));
     }
     columns = columns.filter(c => c.a > 0 && c.y0 < 20);
+    for (let i = 0; i < half.length; i++) half[i] = DataUtils.toHalfFloat(spill[i]);
     place.needsUpdate = tone.needsUpdate = spillMap.needsUpdate = true; quad.instanceCount = n;
     for (const s of sets) {
       s.list.forEach((k, i) => {
@@ -169,5 +171,5 @@ export function scene(canvas, { calm }) {
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(room, cam);
     moved = false; awake = busy; return awake || openingTo === 0;
   }
-  return { size, down, up, hint, tick, get quality() { return quality; } };
+  return { size, down, up, hint, tick, dispose: () => renderer.dispose(), get quality() { return quality; } };
 }

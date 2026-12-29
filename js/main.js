@@ -7,6 +7,7 @@ import { readVisit } from './visit.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width: 900px)'), poster = matchMedia('(max-width: 900px) and (orientation: portrait)');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* Sound switch */
@@ -15,6 +16,13 @@ soundBtn.onclick = () => {
   const on = soundBtn.getAttribute('aria-pressed') !== 'true';
   soundBtn.setAttribute('aria-pressed', on); soundBtn.textContent = on ? 'Sound on' : 'Sound off'; setSound(on);
 };
+
+/* On a phone the menu gets out of the way while you scroll down, and comes back when you scroll up. */
+const nav = $('.nav'); let lastY = 0;
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY); nav.classList.toggle('solid', y > 40);
+  if (Math.abs(y - lastY) > 6) { nav.classList.toggle('away', y > lastY && y > 90); lastY = y; }
+}, { passive: true });
 
 /* Hero: a piano that only plays when you do. Each note paints the next letter of the name. */
 const letters = $$('.hero h1 b'), hero = $('.hero'), turn = $('#turn'), tools = $('#tools'), invite = turn.innerHTML;
@@ -29,12 +37,12 @@ function sounded(midi, who) {
   const at = performance.now(); if (tape.length && at - tape.at(-1).at > 5000) tape = [];
   tape.push({ midi, at }); if (tape.length > 200) tape.shift();
   clearTimeout(settle); settle = setTimeout(() => { // wait for a pause before changing any words
-    if (tape.length >= 4) { tools.classList.add('on'); tell('<strong>Nice tune.</strong> Now you can:'); }
+    if (tape.length >= 4) { tools.classList.add('on'); tell('<strong>Nice tune.</strong><span class="has-kb"> Now you can:</span>'); }
   }, 500);
 }
-const hush = () => { replying = 0; keyboard.hint([]); $('#answer').textContent = gift ? 'Play the tune' : 'Let it answer'; };
+const hush = () => { replying = 0; keyboard.hint([]); $('#answer').textContent = gift ? 'Play the tune' : 'Let it answer'; tools.classList.remove('busy'); };
 async function perform(notes, done) { // only ever runs from a button, and any note you play stops it
-  const me = replying = ++turns; $('#answer').textContent = 'Stop';
+  const me = replying = ++turns; $('#answer').textContent = 'Stop'; tools.classList.add('busy');
   keyboard.hint(notes.slice(0, 3).map(n => n.midi)); await wait(450);
   for (let i = 0; i < notes.length; i++) {
     await wait(notes[i].wait); if (replying !== me) return;
@@ -59,7 +67,7 @@ $('#share').onclick = async e => {
   } catch (x) { if (x.name !== 'AbortError') { history.replaceState(null, '', url); tell('Copy the address of this page: your tune is in it.'); } }
 };
 try {
-  keyboard = piano($('#piano'), $('#stage'), $$('.hero h1, .lead, #turn'), { calm, onDown: m => sounded(m, 'you'), onUp: up, onSize: label, onDrawn: () => hero.classList.add('drawn'), onFail: () => hero.classList.add('flat') });
+  keyboard = piano($('#piano'), $('#stage'), () => poster.matches ? [] : $$('.hero h1, .lead, #turn'), { calm, onDown: m => sounded(m, 'you'), onUp: up, onSize: label, onDrawn: () => hero.classList.add('drawn'), onLost: () => hero.classList.remove('drawn'), onFail: () => hero.classList.add('flat') });
   const sent = read((location.hash.match(/^#tune=([\w-]+)$/) || [])[1] || '');
   if (sent.length) { gift = sent; tell('<strong>Someone sent you a tune.</strong>'); $('#answer').textContent = 'Play the tune'; tools.classList.add('on', 'gift'); }
 } catch { hero.classList.add('flat'); }
@@ -141,25 +149,41 @@ octave.innerHTML = white.map(p => {
     </article>${b ? `
     <article class="black" data-note="${b.note}" style="--c:${b.color}">
       <button class="cap" type="button" aria-label="${b.name}" aria-expanded="false"><span class="n">${b.name}</span>${close}</button>
-      <div class="body"><div class="inner"><h3>${b.name}</h3><p>${b.text}</p><p class="meta">${b.by}. ${b.tech}.</p>${links(b.links)}</div></div>
+      <div class="body"><div class="inner" data-note="${b.note}"><h3>${b.name}</h3><p>${b.text}</p><p class="meta">${b.by}. ${b.tech}.</p>${links(b.links)}</div></div>
     </article>` : ''}
   </div>`;
 }).join('');
 const keys = $$('article', octave);
 function open(key, on = true) {
-  keys.forEach(k => { const o = k === key && on; k.classList.toggle('open', o); $('.cap', k).setAttribute('aria-expanded', o); $('.body', k).inert = !o; if (k.matches('.white')) k.parentElement.classList.toggle('wide', o); });
+  keys.forEach(k => { const o = k === key && on; k.classList.toggle('open', o); $('.cap', k).setAttribute('aria-expanded', o); $('.body', k).inert = !o && !phone.matches; if (k.matches('.white')) k.parentElement.classList.toggle('wide', o); });
 }
 let lastWhite = keys.find(k => k.dataset.note === 'D');
 keys.forEach(k => {
   k.addEventListener('click', e => {
-    if (e.target.closest('a')) return;
+    if (phone.matches || e.target.closest('a')) return;
     const isOpen = k.classList.contains('open');
     if (isOpen && !e.target.closest('.cap')) return;
     play(midiOf(k.dataset.note));
     if (k.matches('.white')) { open(k, !isOpen); lastWhite = k; } else if (isOpen) open(lastWhite); else open(k);
   });
 });
-open(lastWhite);
+open(lastWhite); phone.addEventListener('change', () => open(lastWhite));
+
+/* On a phone: a small keyboard picks a card, and swiping the cards moves the key. Only a tap makes a sound. */
+const index = $('#index'), all = keys.map(k => [...white, ...black].find(p => p.note === k.dataset.note));
+index.innerHTML = all.map((p, i) => p.after
+  ? `<button type="button" class="b" aria-label="${p.name}" style="--c:${p.color};--x:${(white.findIndex(w => w.note === p.after) + 1) / 7 * 100}%"></button>`
+  : `<button type="button" class="w" aria-label="${p.name}" style="--c:${p.color};--i:${p.ink}"><i></i></button>`).join('');
+const pads = $$('button', index), mark = i => pads.forEach((b, j) => { b.classList.toggle('on', i === j); b.setAttribute('aria-pressed', i === j); });
+pads.forEach((b, i) => { b.onclick = () => {
+  play(midiOf(all[i].note)); const k = keys[i];
+  octave.scrollTo({ left: k.offsetLeft - (octave.clientWidth - k.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+}; });
+let sliding; const settleOn = () => {
+  const mid = octave.scrollLeft + octave.clientWidth / 2; let best = 0;
+  keys.forEach((k, i) => { if (Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(keys[best].offsetLeft + keys[best].offsetWidth / 2 - mid)) best = i; }); mark(best);
+};
+octave.addEventListener('scroll', () => { if (phone.matches) { cancelAnimationFrame(sliding); sliding = requestAnimationFrame(settleOn); } }, { passive: true }); mark(0);
 
 /* Story: notes on a staff */
 const notes = $('#notes'), score = $('#score');
@@ -176,6 +200,7 @@ playBtn.onclick = async () => {
   const me = playing = Date.now(); playBtn.textContent = 'Stop';
   for (let i = 0; i < items.length; i++) {
     score.scrollTo({ left: items[i].offsetLeft - score.clientWidth / 2 + items[i].offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
+    if (phone.matches) items[i].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     ring(i); await wait(i === items.length - 2 ? 900 : 620);
     if (playing !== me) return;
   }
