@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>John Philji</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="John Jacob Philji is a computer engineering student in Mumbai who builds voice, AI and web apps. This portfolio is a piano: play it, and every key opens a project.">
+<meta name="theme-color" content="#ff5fa8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="John Philji">
+<meta property="og:description" content="Computer engineering student in Mumbai. This portfolio is a piano: every key opens a project.">
+<meta property="og:image" content="https://johnphilji.github.io/NewPortfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="nav">
+  <nav aria-label="Main">
+    <a href="#top">Piano</a>
+    <a href="#asha">ASHA Saathi</a>
+    <a href="#work">Work</a>
+    <a href="#story">Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <h1 aria-label="John Philji"><span class="word" aria-hidden="true"><b>J</b><b>o</b><b>h</b><b>n</b></span> <span class="word" aria-hidden="true"><b>P</b><b>h</b><b>i</b><b>l</b><b>j</b><b>i</b></span></h1>
+  <div class="hero-text">
+    <p class="lead">I build software that listens: a voice app for village health workers, AI agents that read regulations, and a snow globe that runs Secret Santa.</p>
+    <p class="hint">Computer engineering student in Mumbai, and a Grade 8 keyboard player. So this page is a piano. <strong>Click the keys<span class="has-kb">, or type A to K</span>.</strong></p>
+  </div>
+  <div class="stage" id="stage"><canvas id="piano" aria-label="A playable piano keyboard" role="img"></canvas></div>
+</section>
+
+<section class="asha" id="asha">
+  <div class="wrap asha-grid">
+    <div class="asha-copy">
+      <h2>She talks. The form fills itself.</h2>
+      <p class="big">ASHA workers care for mothers and newborns door to door, then copy every visit into paper registers. ASHA Saathi lets her say it once, in Hindi, Hinglish, English or Marathi.</p>
+      <p>I didn't let an AI model fill in health records, because a model can invent a blood pressure. The app uses rules instead: it shows the words behind each value, and when something is missing, it asks.</p>
+      <dl class="facts">
+        <div><dt>Built by</dt><dd>One person</dd></div>
+        <div><dt>Scaler × Wispr Flow finale</dt><dd>Top 500 teams</dd></div>
+        <div><dt>Automated tests</dt><dd>790</dd></div>
+        <div><dt>Hindi speech with no internet</dt><dd>Works</dd></div>
+      </dl>
+      <p class="links"><a class="btn" href="https://wispr-flow-hackathon.vercel.app">Try the app</a><a href="https://github.com/johnphilji/Wispr_flow_Hackathon">Read the code</a></p>
+      <p class="small">A working prototype with demo data. Testing it with real ASHA workers is the next step.</p>
+    </div>
+    <div class="asha-demo">
+      <img class="phone" src="assets/img/asha-home.webp" width="620" height="1342" alt="ASHA Saathi home screen in Hindi, with a button to speak and a patient flagged for referral" loading="lazy">
+      <div class="visit" id="visit">
+        <p class="said" id="said" lang="hi-Latn"></p>
+        <table>
+          <caption class="vh">Fields filled from the spoken sentence</caption>
+          <tr data-f="name"><th scope="row">Name</th><td>Sunita</td></tr>
+          <tr data-f="weeks"><th scope="row">Pregnancy</th><td>32 weeks</td></tr>
+          <tr data-f="weight"><th scope="row">Weight</th><td><s>56 kg</s> <ins>54 kg</ins></td></tr>
+          <tr data-f="bp"><th scope="row">Blood pressure</th><td>148/96 <em>Refer</em></td></tr>
+        </table>
+        <button id="replay" type="button">Say it again</button>
+        <p class="small">A scripted replay of my demo sentence. Sunita is made up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap work-head">
+    <h2>One octave of work</h2>
+    <p>Twelve notes, twelve projects. Press a key.</p>
+  </div>
+  <div class="felt" aria-hidden="true"></div>
+  <div class="octave" id="octave"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-head">
+    <h2>The score so far</h2>
+    <button class="btn" id="play-story" type="button">Play the years</button>
+  </div>
+  <div class="score" id="score" tabindex="0" role="region" aria-label="Timeline, scrolls sideways"><ol id="notes"></ol></div>
+</section>
+
+<section class="about" id="about">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/img/john-sm.webp">
+    <img src="assets/img/john.webp" width="2200" height="1654" alt="John sitting back on a long pink sofa under a neon sign, arms stretched out, wearing sunglasses" loading="lazy">
+  </picture>
+  <div class="wrap about-grid">
+    <h2>Music taught me discipline and detail. I build with both.</h2>
+    <div>
+      <p class="big">I'm John Jacob Philji, a third-year B.Tech student at Fr. Conceicao Rodrigues College of Engineering, Mumbai, with a CGPI of 8.3 out of 10.</p>
+      <p>I like hackathons because they force a decision: what is the smallest thing that would really help someone? I often build with my team, StrawHats, and I sit on the council of the CRCE Rocket Team. This winter I'm an IT intern at VDA Infosolutions, learning how servers, storage, networks and cloud fit together.</p>
+    </div>
+  </div>
+  <div class="wrap kit">
+    <div><h3>Published</h3><p><em>A Review and Conceptual Architecture for Responsible Artificial Intelligence</em>, International Journal of Engineering Research &amp; Technology, 2026.</p></div>
+    <div><h3>AI and data</h3><p>LangChain, RAG, Gemini API, ChromaDB, scikit-learn, explainable AI, fairness audits, Pandas, NumPy</p></div>
+    <div><h3>Web and backend</h3><p>React, Next.js, TypeScript, offline-first apps, FastAPI, Node.js, PostgreSQL, Supabase, Firebase</p></div>
+    <div><h3>Languages and tools</h3><p>Python, JavaScript, C++, SQL, Dart with Flutter, Git, Figma, Blender, ESP32</p></div>
+    <div><h3>Certificates</h3><p>Google Cloud Engineering Certificate. AWS Academy Cloud Foundations. SQL, Basic and Intermediate. Python for Everybody, University of Michigan.</p></div>
+    <div><h3>At the keyboard</h3><p>All eight grades of Keyboard, Trinity College London.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Got a problem worth a weekend?</h2>
+    <p class="mail"><a href="mailto:johnphilji@gmail.com">johnphilji<wbr>@gmail.com</a></p>
+    <p class="links">
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a href="https://www.linkedin.com/in/john-philji">LinkedIn</a>
+      <a href="https://github.com/johnphilji">GitHub</a>
+      <a href="https://instagram.com/johnphilji">Instagram</a>
+    </p>
+    <p class="small">The colours borrow an idea from the composer Scriabin, who gave every note its own. The piano sound is made live in your browser.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
