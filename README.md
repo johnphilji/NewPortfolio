@@ -1,5 +1,7 @@
 # John Philji: portfolio
 
+Live at https://johnphilji.github.io
+
 My portfolio. The first screen is a grand piano you can play with a mouse, fingers or the keyboard; below it is a one-octave piano where each white key opens a project and the black keys are for playing, then milestones and contact details.
 
 ## Run it
@@ -30,7 +32,7 @@ Phones have their own layout, in the `max-width: 900px` part of `css/style.css`.
 
 ## Publish it
 
-On GitHub, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+Every push to `main` goes live on GitHub Pages. The `NewPortfolio` folder only forwards the old address to the new one.
 
 ## Credits
 
