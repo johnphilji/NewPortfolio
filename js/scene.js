@@ -47,7 +47,7 @@ export function scene(canvas, { calm }) {
         vec2 s=gl_FragCoord.xy/res;float y=max(0.,p.y);
         vec3 lacquer=mix(vec3(.0012,.001,.0016),vec3(.0105,.0095,.0135),exp(-(p.x-5.)*(p.x-5.)*.006-(y-6.)*(y-6.)*.012));
         vec4 k=texture2D(keys,s);
-        vec3 col=lacquer+k.rgb*k.a*.4*exp(-y*.8)*(.45+.55*smoothstep(words.x-.1,words.x+.1,s.x));
+        vec3 col=lacquer+k.rgb*k.a*.4*exp(-y*.8)*(.1+.9*smoothstep(words.x-.1,words.x+.1,s.x));
         col+=texture2D(spill,vec2(p.x/${SPAN}.+.5,.5)).rgb*.05*exp(-y*.5);
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>

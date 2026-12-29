@@ -42,12 +42,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero canvas,#labels{opacity:0;transition:opacity .9s}
 .hero.drawn canvas,.hero.drawn #labels{opacity:1}
 .hero-text{width:100%;max-width:max(1360px,min(94vw,1900px));margin-inline:auto;padding-inline:var(--gut);text-shadow:0 0 14px #08070ae6}
-.hero-text{align-self:center;display:grid;justify-items:start;padding-bottom:clamp(16px,4svh,48px)}
-.hero h1{white-space:nowrap;font:900 min(10vw,18.5svh,176px)/.86 var(--display);font-stretch:88%;letter-spacing:-.035em;margin-left:-.035em;text-shadow:none}
+.hero-text{align-self:end;padding-bottom:clamp(20px,7svh,84px)}
+.hero h1{width:fit-content;white-space:nowrap;font:900 min(12vw,23svh,230px)/.86 var(--display);font-stretch:88%;letter-spacing:-.035em;margin-left:-.035em;text-shadow:none}
 .hero b{font-weight:900;transition:color .5s}
-.lead{font-size:clamp(18px,min(1.75vw,3.2svh),27px);line-height:1.32;font-weight:500;max-width:min(27em,50vw);margin-top:clamp(18px,3.4svh,40px);text-wrap:balance}
-.who{margin-top:10px;opacity:.82;text-wrap:pretty}
-.hero-text .links{margin-top:clamp(14px,2.6svh,30px)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(22px,4.4svh,48px)}
+.lead{font-size:clamp(18px,min(1.6vw,3svh),26px);line-height:1.32;font-weight:500}
 .hero .btn{background:var(--ivory);color:var(--ink);box-shadow:0 5px 0 #9d9287;text-shadow:none}
 .hero .btn:hover{box-shadow:0 3px 0 #9d9287}
 .stage{grid-row:2;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -143,8 +142,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   .big{font-size:18px;line-height:1.45}
   h2,.about h2{font-size:clamp(36px,10.4vw,64px)}
   .nav a{min-height:50px}
-  .brand{display:none}
-  .solid .brand{display:inline-flex}
 
   .asha,.about{padding-block:64px}
   .asha-grid{display:flex;flex-direction:column;align-items:stretch;gap:20px}
@@ -180,27 +177,29 @@ button{font:inherit;color:inherit;cursor:pointer}
   .contact{padding-top:72px}
 }
 @media(max-width:620px){
+  .nav{justify-content:flex-end}
+  .nav .brand{display:none}
   .tile:nth-child(n){grid-column:1/-1}
   .tile figure{height:56vw;margin-bottom:26px}
 }
 /* Held upright, the first screen is a poster: the name across the full width, light behind it, keys in the middle, words underneath. */
 @media(max-width:900px) and (orientation:portrait){
-  .hero{--keys:clamp(158px,27svh,330px);--top:74px;min-height:100svh;grid-template-rows:auto minmax(86px,1fr) var(--keys) auto auto auto;padding:var(--top) 0 34px}
-  .hero canvas,.still{grid-row:1/4;grid-column:1;inset:calc(var(--top)*-1) 0 0;height:calc(100% + var(--top))}
+  .hero{--keys:clamp(150px,26svh,330px);--top:56px;min-height:100svh;grid-template-rows:minmax(0,1fr) auto minmax(38px,1fr) var(--keys) auto;padding:var(--top) 0 26px}
+  .hero canvas,.still{grid-row:1/5;grid-column:1;inset:calc(var(--top)*-1) 0 0;height:calc(100% + var(--top))}
   .hero-text{display:contents}
-  .hero h1,.hero-text>p{position:relative;margin-inline:var(--gut);text-shadow:none}
-  .hero h1{grid-row:1;font-size:calc((100vw - 2*var(--gut))/3.29);line-height:.83}
+  .hero h1,.intro{position:relative;margin-inline:var(--gut);text-shadow:none}
+  .hero h1{grid-row:2;font-size:calc((100vw - 2*var(--gut))/3.29);line-height:.83}
+  .hero h1{width:auto}
   .hero h1 .word{display:flex}
   .hero h1 .word:first-child b{font-stretch:120%}
   .hero h1 .word:last-child b{font-stretch:130%}
-  .stage{grid-row:3}
-  .lead{grid-row:4;max-width:34em;margin-top:24px;font-size:clamp(18px,3vw,25px);line-height:1.36;text-wrap:pretty}
-  .hero-text .who{grid-row:5;margin-top:12px}
-  .hero-text .links{grid-row:6;margin-top:18px}
+  .stage{grid-row:4}
+  .intro{grid-row:5;margin-top:22px;justify-content:space-between}
+  .lead{font-size:clamp(19px,2.6vw,24px);line-height:1.36;text-wrap:balance}
 }
 @media(max-height:480px) and (orientation:landscape){
-  .hero{--keys:150px;min-height:430px;padding-top:52px}
-  .who{display:none}
+  .hero{--keys:140px;min-height:430px;padding-top:52px}
+  .hero-text{padding-bottom:42px}
   .hero h1{font-size:80px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

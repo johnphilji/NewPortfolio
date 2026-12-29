@@ -29,7 +29,7 @@ function label(V) { // the letter to type, printed on each key
   }).join('');
 }
 try {
-  keyboard = piano($('#piano'), $('#stage'), () => poster.matches ? [] : $$('.hero h1, .lead, .who'), { calm, onDown: press, onUp: up, onSize: label,
+  keyboard = piano($('#piano'), $('#stage'), () => poster.matches ? [] : $$('.hero h1, .lead'), { calm, onDown: press, onUp: up, onSize: label,
     onDrawn: () => hero.classList.add('drawn'), onLost: () => hero.classList.remove('drawn'), onFail: () => hero.classList.add('flat') });
 } catch { hero.classList.add('flat'); }
 // Fetch the recordings once the page itself has arrived, unless the visitor is saving data.
