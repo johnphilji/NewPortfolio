@@ -1,4 +1,4 @@
-import { projects, more, story } from './data.js';
+import { projects, story, noteColors } from './data.js';
 import { down, up, load } from './sound.js';
 import { shade } from './color.js';
 import { piano } from './piano.js';
@@ -59,16 +59,62 @@ async function speak() {
 }
 if (!calm) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); speak(); } }, { threshold: .5 }).observe(visit);
 
-/* Work */
-$('#tiles').innerHTML = projects.map(p => `<article class="tile" style="--c:${p.color}">
-  <figure class="${p.fit || ''}"><img src="assets/img/${p.img}" alt="${p.alt}" loading="lazy"></figure>
-  <h3>${p.name}</h3>
-  <p class="big">${p.line}</p>
-  <p>${p.text}</p>
-  <p class="meta">${p.by}<br>${p.tech}</p>
-  <p class="links">${p.links.map(([t, u]) => `<a href="${u}" aria-label="${p.name}: ${t}">${t}</a>`).join('')}</p>
-</article>`).join('');
-$('#more').innerHTML = more.map(p => `<li><a href="${p.link}"><strong>${p.name}</strong><span>${p.text}</span><small>${p.tech}</small></a></li>`).join('');
+/* Work: one octave. White keys open a project, black keys only play. On a phone, a small keyboard picks a card and you can swipe between them. */
+const WHITE = [60, 62, 64, 65, 67, 69, 71], SHARP = { C: 61, D: 63, F: 66, G: 68, A: 70 }, phone = matchMedia('(max-width: 900px)');
+const keys = $('#keys'), mini = $('#mini'), lights = $('#lights');
+const black = (p, x = '') => SHARP[p.note] ? `<button class="black" type="button" data-midi="${SHARP[p.note]}" style="--c:${noteColors[SHARP[p.note] - 60]}${x}" aria-label="Play ${p.note} sharp"></button>` : '';
+const staff = () => { // a note for each project so far, then an empty one
+  const y = s => 176 - s * 13, x = i => 56 + i * 76, head = (i, s, more) => `<ellipse cx="${x(i)}" cy="${y(s)}" rx="17" ry="12" transform="rotate(-20 ${x(i)} ${y(s)})" ${more}/>`;
+  return `<svg viewBox="0 0 640 232" role="img" aria-label="Seven notes climbing a staff, then an empty one"><g stroke="#fff" stroke-width="2">${[0, 2, 4, 6, 8].map(s => `<path d="M0 ${y(s)}H640"/>`).join('')}<path d="M30 ${y(-2)}h52"/></g>
+    ${projects.map((p, i) => `<g fill="${p.ink || p.color}" stroke="${p.ink || p.color}"><path d="M${x(i) + (i < 6 ? 15 : -15)} ${y(i - 2)}v${i < 6 ? -78 : 78}" stroke-width="3.5"/>${head(i, i - 2, 'stroke="none"')}</g>`).join('')}
+    ${head(7, 5, 'fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"')}</svg>`;
+};
+keys.innerHTML = projects.map((p, i) => `<div class="slot" style="--c:${p.color};--i:${p.ink || 'var(--ink)'}"><article class="white">
+  <button class="cap" type="button" data-i="${i}" aria-expanded="false"><span class="n">${p.name}</span><span class="note" aria-hidden="true">${p.note}</span></button>
+  <div class="body">
+    <h3>${p.name}</h3>
+    <p class="big">${p.line}</p>
+    <p>${p.text}</p>
+    ${p.by ? `<p class="meta">${p.by}. ${p.tech}.</p>` : ''}
+    <p class="links">${p.links.map(([t, u], n) => `<a class="${n ? '' : 'btn'}" href="${u}" aria-label="${p.name}: ${t}">${t}</a>`).join('')}</p>
+    <figure class="${p.img ? p.fit || '' : 'staff'}">${p.img ? `<img src="assets/img/${p.img}" alt="${p.alt}" loading="lazy">` : staff()}</figure>
+  </div></article>${black(p)}</div>`).join('');
+mini.innerHTML = projects.map((p, i) => `<button class="w" type="button" data-i="${i}" style="--c:${p.color};--i:${p.ink || 'var(--ink)'}" aria-label="${p.name}"><i></i></button>`).join('')
+  + projects.map((p, i) => black(p, `;--x:${(i + 1) / 7 * 100}%`)).join('');
+
+function light(el, color) { // a beam of the note's colour, up from the key
+  if (calm) return; const k = el.getBoundingClientRect(), b = document.createElement('i');
+  b.style.cssText = `--c:${color};left:${k.left + k.width / 2}px;width:${Math.min(k.width, 80) * 2.4}px`; lights.append(b); setTimeout(() => b.remove(), 1750);
+}
+const slots = $$('.slot', keys), picks = $$('.w', mini), show = i => {
+  slots.forEach((s, n) => { s.classList.toggle('open', n === i); $('.cap', s).setAttribute('aria-expanded', n === i); });
+  picks.forEach((w, n) => { w.classList.toggle('on', n === i); w.setAttribute('aria-pressed', n === i); });
+};
+show(phone.matches ? 0 : 1);
+const sound = el => { const i = +el.dataset.i, m = WHITE[i]; down(m); setTimeout(up, 700, m); light(el, projects[i].color); };
+for (const b of [...$$('.cap', keys), ...picks]) {
+  let heard = false; b.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { heard = true; sound(b); } }); // a mouse hears the note at once, a finger might still be scrolling
+  b.addEventListener('click', () => {
+    if (!heard) sound(b); heard = false; const i = +b.dataset.i;
+    if (phone.matches) { const c = $('.white', slots[i]); keys.scrollTo({ left: c.offsetLeft - (keys.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } else show(i);
+  });
+}
+let settling; keys.addEventListener('scroll', () => { if (!phone.matches) return; cancelAnimationFrame(settling); settling = requestAnimationFrame(() => {
+  const mid = keys.scrollLeft + keys.clientWidth / 2, off = slots.map(s => { const c = $('.white', s); return Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); }); show(off.indexOf(Math.min(...off)));
+}); }, { passive: true });
+
+for (const b of $$('.work .black')) {
+  const m = +b.dataset.midi; let timer, from;
+  const on = () => { clearTimeout(timer); timer = 0; b.classList.add('on'); down(m); light(b, noteColors[m - 60]); };
+  const off = () => { clearTimeout(timer); timer = 0; if (b.classList.contains('on')) { b.classList.remove('on'); up(m); } };
+  b.addEventListener('pointerdown', e => { if (e.button) return; b.releasePointerCapture?.(e.pointerId); if (e.pointerType === 'mouse') on(); else { from = [e.clientX, e.clientY]; timer = setTimeout(on, 80); } });
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && e.buttons === 1) on(); }); // slide across to play a run
+  b.addEventListener('pointermove', e => { if (timer && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) { clearTimeout(timer); timer = 0; } });
+  b.addEventListener('pointerup', () => { if (timer) { on(); setTimeout(off, 160); } else off(); });
+  b.addEventListener('pointerleave', () => { if (!timer) off(); }); b.addEventListener('pointercancel', off);
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', e => { if (!e.detail) { on(); setTimeout(off, 300); } }); // Enter or Space
+}
 
 /* Milestones: notes on a staff */
 $('#notes').innerHTML = story.map(s => `<li style="--s:${s.step};--c:${s.color || 'var(--ink)'}">

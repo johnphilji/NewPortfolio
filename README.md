@@ -1,6 +1,6 @@
 # John Philji: portfolio
 
-My portfolio. The first screen is a grand piano you can play with a mouse, fingers or the keyboard; below it are my projects, milestones and contact details.
+My portfolio. The first screen is a grand piano you can play with a mouse, fingers or the keyboard; below it is a one-octave piano where each white key opens a project and the black keys are for playing, then milestones and contact details.
 
 ## Run it
 
