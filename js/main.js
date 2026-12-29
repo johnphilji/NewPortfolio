@@ -12,26 +12,64 @@ soundBtn.onclick = () => {
   soundBtn.setAttribute('aria-pressed', on); soundBtn.textContent = on ? 'Sound on' : 'Sound off'; setSound(on);
 };
 
-/* Hero: every key stretches the letter above it */
-const letters = $$('.hero h1 b'), hero = $('.hero');
-let back;
-function onPress(midi, x, byHand) {
+/* Hero: every key stretches the letter above it. Stop playing and the piano answers. */
+const letters = $$('.hero h1 b'), hero = $('.hero'), turn = $('#turn'), invite = turn.innerHTML;
+let keyboard, phrase = [], duet = null, pause, tint = () => '#fff', turns = 0;
+function onPress(midi, x, who) {
   const l = letters[Math.min(letters.length - 1, Math.floor(x * letters.length))];
-  if (!calm) { l.classList.add('hit'); clearTimeout(l.t); l.t = setTimeout(() => l.classList.remove('hit'), 240); }
-  if (!byHand) return;
-  play(midi);
-  hero.style.setProperty('--ground', noteColors[midi % 12]);
-  clearTimeout(back); back = setTimeout(() => hero.style.removeProperty('--ground'), 2600);
+  if (!calm) { l.style.setProperty('--k', tint(midi)); l.classList.add('hit'); clearTimeout(l.t); l.t = setTimeout(() => l.classList.remove('hit'), 240); }
+  if (who === 'idle') return;
+  play(midi, who === 'you' ? .3 : .24);
+  if (who === 'you') heard(midi);
 }
-let keyboard;
-import('./piano.js').then(m => { keyboard = m.piano($('#piano'), { calm, onPress }); })
-  .catch(() => { $('#stage').classList.add('flat'); });
-const typed = 'awsedftgyhujk';
+function heard(midi) {
+  const at = performance.now();
+  if (replying) { replying = 0; keyboard.hint([]); phrase = []; } // you can always interrupt
+  if (phrase.length && at - phrase.at(-1).at > 4000) phrase = [];
+  phrase.push({ midi, at }); clearTimeout(pause);
+  turn.textContent = phrase.length < 3 ? 'Keep going, a few more notes.' : 'Stop whenever you like.';
+  pause = setTimeout(phrase.length < 3 ? () => { turn.innerHTML = invite; } : reply, phrase.length < 3 ? 5000 : 1150);
+}
+let replying = 0;
+async function reply() {
+  const mine = phrase, me = replying = ++turns, notes = brain.answer(mine); phrase = [];
+  brain.learn(mine.map(n => n.midi), 2); duet = { mine, notes };
+  turn.innerHTML = '<strong>Its turn.</strong> Watch the glowing keys.';
+  keyboard.hint(notes.slice(0, 3).map(n => n.midi)); await wait(520);
+  for (let i = 0; i < notes.length; i++) {
+    await wait(notes[i].wait); if (replying !== me) return;
+    keyboard.press(notes[i].midi, 'piano', Math.min(notes[i].hold, 700));
+    keyboard.hint(notes.slice(i + 1, i + 4).map(n => n.midi));
+  }
+  await wait(700); if (replying !== me) return;
+  replying = 0; turn.innerHTML = '<strong>Your turn.</strong> It ended on your first note.';
+}
+let brain;
+Promise.all([import('./piano.js'), import('./duet.js')]).then(([m, d]) => {
+  brain = d; const css = {}; tint = n => css[n] ||= m.colorOf(n).getStyle();
+  keyboard = m.piano($('#piano'), $('#stage'), $('.hero-text'), { calm, onPress });
+}).catch(() => { $('#stage').classList.add('flat'); });
+const typed = "awsedftgyhujkolp;'";
 addEventListener('keydown', e => {
-  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || $('#duet').open || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   const i = typed.indexOf(e.key.toLowerCase());
-  if (i >= 0 && e.key.length === 1) { if (keyboard && hero.getBoundingClientRect().bottom > 80) keyboard.press(60 + i); else play(60 + i); }
+  if (i >= 0 && e.key.length === 1 && !(keyboard && hero.getBoundingClientRect().bottom > 80 && keyboard.press(60 + i))) play(60 + i);
 });
+const rest = $('#rest');
+if (calm) rest.hidden = true;
+rest.onclick = () => { const on = rest.getAttribute('aria-pressed') !== 'true'; rest.setAttribute('aria-pressed', on); rest.textContent = on ? 'Let it play by itself' : 'Pause the piano'; keyboard?.rest(on); };
+
+$('#how').onclick = () => {
+  const { mine, notes } = duet || { mine: [60, 62, 64, 67, 69, 67].map(midi => ({ midi })), notes: [64, 65, 67, 64, 62, 60].map(midi => ({ midi })) };
+  const yours = mine.length > 12 ? [mine[0], ...mine.slice(-11)] : mine, all = [...yours, ...notes], hi = Math.max(...all.map(n => n.midi)), lo = Math.min(...all.map(n => n.midi)), w = 640, half = yours.length;
+  const y = m => 172 - (m - lo) / Math.max(1, hi - lo) * 108, x = i => 34 + i * (w - 68) / (all.length - 1), goal = mine[0].midi;
+  $('#duet-plot').innerHTML = `<svg viewBox="0 0 ${w} 214" role="img" aria-label="Your notes on the left, the reply on the right, ending on the note you started with">
+    <text x="24" y="32">${duet ? 'You played' : 'Say you play this'}</text><text x="${x(half) - 10}" y="32">It ${duet ? 'answered' : 'might answer'}</text>
+    ${all.slice(1).map((n, i) => i === half - 1 ? '' : `<line x1="${x(i)}" y1="${y(all[i].midi)}" x2="${x(i + 1)}" y2="${y(n.midi)}" stroke="#fff6ec" stroke-opacity=".45" stroke-width="2"/>`).join('')}
+    ${all.map((n, i) => `<circle cx="${x(i)}" cy="${y(n.midi)}" r="${i === all.length - 1 || n === mine[0] ? 13 : 8}" fill="${tint(n.midi)}"/>`).join('')}
+    <text x="${w - 24}" y="204" text-anchor="end">${(goal - all.at(-1).midi) % 12 ? '' : 'Both big dots are the same note'}</text></svg>`;
+  $('#duet').showModal();
+};
 
 /* ASHA Saathi: the demo sentence, word by word */
 const speech = [['Aaj Sunita ke ghar gayi.', 'name'], ['Battis hafte.', 'weeks'], ['Wajan chhappan kilo,', 'weight'], ['nahi nahi, wajan chauvan kilo.', 'fix'], ['Blood pressure ek sau adtalis bata chhiyanve.', 'bp']];

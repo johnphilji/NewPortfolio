@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>John Jacob Philji: résumé</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One-page résumé of John Jacob Philji, computer engineering student in Mumbai.">
+<meta name="theme-color" content="#fff6ec">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anybody;src:url(assets/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:light;--ink:#150b12;--felt:#b30d26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff6ec;color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em}
+main{max-width:980px;margin:auto;padding:clamp(24px,5vw,56px) max(4vw,18px) 72px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.bar a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 22px;border:0;border-radius:4px 4px 10px 10px;background:var(--ink);color:#fff6ec;cursor:pointer}
+:focus-visible{outline:3px solid;outline-offset:3px}
+h1{font:900 clamp(40px,8.6vw,92px)/.95 Anybody,"Arial Black",sans-serif;font-stretch:84%;letter-spacing:-.03em}
+.who{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-weight:600}
+.sum{font-size:clamp(18px,2vw,21px);line-height:1.4;margin-top:18px;max-width:42em}
+section{display:grid;grid-template-columns:170px 1fr;gap:6px 28px;border-top:3px solid var(--felt);margin-top:26px;padding-top:14px}
+h2{font:800 21px/1.15 Anybody,sans-serif;font-stretch:92%}
+section>div{display:grid;gap:14px}
+h3{font-size:17px;font-weight:700;line-height:1.35}
+.on{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px}
+.on span{font-weight:500}
+ul{list-style:none;display:grid;gap:3px}
+@media(max-width:680px){section{grid-template-columns:1fr}}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+  body{background:none;font-size:9.6pt;line-height:1.34}main{padding:0;max-width:none}.bar{display:none}
+  h1{font-size:33pt}.who{margin-top:5pt;gap:0 14pt}.sum{font-size:10.6pt;margin-top:6pt}
+  section{grid-template-columns:92pt 1fr;gap:0 14pt;margin-top:8pt;padding-top:5pt;border-top-width:1.5pt}
+  section>div{gap:5pt}h2{font-size:12pt}h3{font-size:10.4pt}ul{gap:1pt}.who a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><a href="index.html">Back to the piano</a><button type="button" onclick="print()">Print or save as PDF</button></div>
+  <h1>John Jacob Philji</h1>
+  <p class="who"><span>Mumbai, India</span><a href="mailto:johnphilji@gmail.com">johnphilji@gmail.com</a><a href="https://www.linkedin.com/in/john-philji">linkedin.com/in/john-philji</a><a href="https://github.com/johnphilji">github.com/johnphilji</a></p>
+  <p class="sum">Computer engineering undergraduate who builds AI products end to end: FastAPI backends, LLM agents and RAG, React interfaces and offline-first web apps. Ranked 5th at a national agentic AI hackathon and published on responsible AI.</p>
+
+  <section><h2>Projects</h2><div>
+    <div><h3 class="on">ASHA Saathi: offline voice app for health workers <span>Solo, Dec 2026</span></h3>
+      <p>Turns spoken visit notes in Hindi, Hinglish, English or Marathi into structured patient records. On-device Hindi speech recognition works with no network. Rule-based extraction links every value to the words behind it, covered by 790 automated tests. Next.js, TypeScript, Vosk, Supabase. <a href="https://github.com/johnphilji/Wispr_flow_Hackathon">Code</a></p></div>
+    <div><h3 class="on">Swarm AI: regulatory compliance <span>Team, HackArena 2.0, 2026</span></h3>
+      <p>Six agents watch RBI, SEBI and MCA for new circulars, compare them with company policy and report which departments are affected. FastAPI, LangChain, ChromaDB, Next.js. <a href="https://github.com/armaan-syed/Swarm_AI">Code</a></p></div>
+    <div><h3 class="on">Responsible AI loan approval</h3>
+      <p>Sets a black-box model beside an interpretable scorecard, with feature-level explanations and a fairness audit across sensitive attributes. Python, FastAPI, scikit-learn, Gemini API. <a href="https://github.com/johnphilji/Responsible-AI">Code</a></p></div>
+    <div><h3 class="on">Dark Data Detective <span>Team</span></h3>
+      <p>Scans storage for duplicate and forgotten files, scores the risk, and recommends what to keep, archive or delete. Electron, React, FastAPI. <a href="https://github.com/armaan-syed/Dark-Data-Detective">Code</a></p></div>
+  </div></section>
+
+  <section><h2>Experience</h2><div>
+    <div><h3 class="on">IT Intern, VDA Infosolutions <span>Dec 2026 to Jan 2027</span></h3>
+      <p>One-month rotation through servers, storage, virtualization, backup, networking, cloud and DevOps, shadowing the engineers who deploy and support client infrastructure.</p></div>
+    <div><h3 class="on">Council Member, CRCE Rocket Team <span>Sept 2025 to now</span></h3>
+      <p>Planned and ran the space-tech event “Simulate Life on Mars”. Wrote the rules and problem statement for the AeroCraft Aerospace Design &amp; Innovation Challenge.</p></div>
+  </div></section>
+
+  <section><h2>Recognition</h2><ul>
+    <li>5th rank, SunHacks 2K26, national-level agentic AI hackathon, Nashik (Apr 2026)</li>
+    <li><em>A Review and Conceptual Architecture for Responsible Artificial Intelligence</em>, IJERT, 2026</li>
+    <li>Grade 8 Keyboard, Trinity College London</li>
+  </ul></section>
+
+  <section><h2>Education</h2><div>
+    <div><h3 class="on">B.Tech in Computer Engineering <span>Expected May 2028</span></h3><p>Fr. Conceicao Rodrigues College of Engineering, University of Mumbai. CGPI 8.3 out of 10.</p></div>
+  </div></section>
+
+  <section><h2>Skills</h2><ul>
+    <li><strong>AI and data:</strong> LangChain, RAG, Gemini API, ChromaDB, scikit-learn, explainable AI, fairness audits, Pandas, NumPy</li>
+    <li><strong>Web and backend:</strong> React, Next.js, TypeScript, offline-first apps, FastAPI, PostgreSQL, Supabase, Firebase</li>
+    <li><strong>Languages, cloud and tools:</strong> Python, JavaScript, C++, SQL, Google Cloud, AWS, Git</li>
+  </ul></section>
+
+  <section><h2>Certificates</h2><ul>
+    <li>Google Cloud Engineering Certificate, Google Cloud Career Launchpad (Oct 2026)</li>
+    <li>AWS Academy Graduate: Cloud Foundations. SQL, Basic and Intermediate. Python for Everybody, University of Michigan.</li>
+  </ul></section>
+</main>
+</body>
+</html>

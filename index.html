@@ -5,7 +5,7 @@
 <title>John Philji</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="John Jacob Philji is a computer engineering student in Mumbai who builds voice, AI and web apps. This portfolio is a piano: play it, and every key opens a project.">
-<meta name="theme-color" content="#ff5fa8">
+<meta name="theme-color" content="#08070a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="John Philji">
 <meta property="og:description" content="Computer engineering student in Mumbai. This portfolio is a piano: every key opens a project.">
@@ -14,6 +14,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/piano.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -31,13 +32,30 @@
 
 <main>
 <section class="hero" id="top">
+  <canvas id="piano" aria-label="A playable piano keyboard" role="img"></canvas>
   <h1 aria-label="John Philji"><span class="word" aria-hidden="true"><b>J</b><b>o</b><b>h</b><b>n</b></span> <span class="word" aria-hidden="true"><b>P</b><b>h</b><b>i</b><b>l</b><b>j</b><b>i</b></span></h1>
   <div class="hero-text">
-    <p class="lead">I build software that listens: a voice app for village health workers, AI agents that read regulations, and a snow globe that runs Secret Santa.</p>
-    <p class="hint">Computer engineering student in Mumbai, and a Grade 8 keyboard player. So this page is a piano. <strong>Click the keys<span class="has-kb">, or type A to K</span>.</strong></p>
+    <div>
+      <p class="lead">I build software that listens: a voice app for village health workers, AI agents that read regulations, and a snow globe that runs Secret Santa.</p>
+      <p class="links"><a class="btn" href="#work">See the work</a><a href="resume.html">One-page résumé</a></p>
+    </div>
+    <div class="hint">
+      <p>Computer engineering student in Mumbai. 5th at a national agentic AI hackathon. Grade 8 on the keyboard, so this page is a piano.</p>
+      <p id="turn"><strong><span class="has-kb">Play a few notes (keys A to K work too)</span><span class="no-kb">Tap a few keys</span>, then stop.</strong> It will answer.</p>
+      <p class="links"><button id="how" type="button">How does it answer?</button><button id="rest" type="button" aria-pressed="false">Pause the piano</button></p>
+    </div>
   </div>
-  <div class="stage" id="stage"><canvas id="piano" aria-label="A playable piano keyboard" role="img"></canvas></div>
+  <div class="stage" id="stage"></div>
 </section>
+
+<dialog id="duet" aria-labelledby="duet-h">
+  <h2 id="duet-h" tabindex="-1" autofocus>It learns from your last few notes</h2>
+  <p>The piano writes down every jump you make from one note to the next. When you pause, it builds a reply from those same jumps, with your own rhythm.</p>
+  <p>One rule makes it sound like an answer: the reply has to land on the note you started with. It works that rule out backwards from the last note, so it never gets stuck on the way.</p>
+  <div id="duet-plot"></div>
+  <p class="small">The idea is François Pachet’s Continuator, published in 2002 at Sony CSL. This version is about 70 lines of plain JavaScript. It runs in your browser, and nothing you play leaves the page. Read <a href="https://arxiv.org/abs/2006.09232">the paper on how it grew</a> or <a href="https://github.com/johnphilji/NewPortfolio/blob/main/js/duet.js">the code</a>.</p>
+  <form method="dialog"><button class="btn">Back to the piano</button></form>
+</dialog>
 
 <section class="asha" id="asha">
   <div class="wrap asha-grid">
@@ -117,11 +135,12 @@
     <p class="mail"><a href="mailto:johnphilji@gmail.com">johnphilji<wbr>@gmail.com</a></p>
     <p class="links">
       <button class="btn" id="copy" type="button">Copy email</button>
+      <a href="resume.html">Résumé</a>
       <a href="https://www.linkedin.com/in/john-philji">LinkedIn</a>
       <a href="https://github.com/johnphilji">GitHub</a>
       <a href="https://instagram.com/johnphilji">Instagram</a>
     </p>
-    <p class="small">The colours borrow an idea from the composer Scriabin, who gave every note its own. The piano sound is made live in your browser.</p>
+    <p class="small">The colours borrow an idea from the composer Scriabin, who gave every note its own. The sound, the light and the piano’s replies are all made live in your browser.</p>
   </div>
 </section>
 </main>

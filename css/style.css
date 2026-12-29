@@ -1,10 +1,10 @@
 @font-face{font-family:Anybody;src:url(../assets/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(../assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--pink:#ff5fa8;--ink:#1a0612;--ivory:#fff6ec;--felt:#c3122f;--plum:#2b0526;
+:root{color-scheme:light;--lacquer:#08070a;--ink:#150b12;--ivory:#fff6ec;--felt:#c3122f;--plum:#2b0526;
   --gut:max(4vw,18px);--ease:cubic-bezier(.3,.9,.25,1);--display:Anybody,"Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--lacquer);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,figure{margin:0;padding:0}
 h2{font:850 clamp(36px,5.4vw,80px)/.98 var(--display);font-stretch:92%;letter-spacing:-.02em;text-wrap:balance}
 h3{font:750 21px/1.15 var(--display);font-stretch:95%}
@@ -23,27 +23,45 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #0005}
 .btn:active{transform:translateY(5px);box-shadow:0 0 0 #0005}
 
-/* the menu is a black key hanging from the top edge */
-.nav{position:fixed;z-index:20;top:0;right:var(--gut);display:flex;gap:22px;padding:0 20px 5px;background:var(--ink);color:var(--ivory);border-radius:0 0 10px 10px;box-shadow:inset 0 -5px 0 #40283a}
+/* the menu is a white key hanging from the top edge */
+.nav{position:fixed;z-index:20;top:0;right:var(--gut);display:flex;gap:22px;padding:0 20px 5px;background:var(--ivory);color:var(--ink);border-radius:0 0 10px 10px;box-shadow:inset 0 -5px 0 #dccdbd,0 6px 22px #0006}
 .nav a,.nav button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:15px}
 .nav a:hover,.nav button:hover{text-decoration:underline}
 .nav nav{display:flex;gap:22px}
-.nav button{background:none;border:0;border-left:1px solid #fff6ec40;padding:0 0 0 20px;min-width:98px}
+.nav button{background:none;border:0;border-left:1px solid #150b1233;padding:0 0 0 20px;min-width:98px}
 
-.hero{--ground:var(--pink);position:relative;min-height:100svh;display:grid;grid-template-rows:auto auto minmax(300px,1fr);padding-top:84px;background:var(--ground);transition:background-color .9s;overflow:clip}
+/* the hero is a grand piano seen from the bench: black lacquer, with the name where the maker's goes */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto auto minmax(270px,1fr);padding-top:80px;background:var(--lacquer);color:var(--ivory);overflow:clip}
+.hero>*{position:relative;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;pointer-events:auto}
 .hero h1{display:flex;justify-content:center;gap:.16em;padding-inline:2vw;font:900 min(15.6vw,37svh)/.98 var(--display);letter-spacing:-.035em;white-space:nowrap}
 .word{display:flex}
-.hero b{font-weight:900;font-stretch:88%;transition:font-stretch .5s var(--ease),transform .5s var(--ease)}
-.hero b.hit{font-stretch:140%;transform:translateY(.05em);transition-duration:.09s}
-.hero-text{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 5vw;align-items:start;padding:clamp(14px,2.6svh,30px) var(--gut) 0;max-width:1360px;width:100%;margin-inline:auto}
+.hero b{font-weight:900;font-stretch:88%;transition:font-stretch .5s var(--ease),transform .5s var(--ease),color 1.1s}
+.hero b.hit{font-stretch:140%;transform:translateY(.05em);color:var(--k);transition-duration:.09s}
+.hero-text{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 5vw;align-items:start;padding:clamp(14px,2.6svh,30px) var(--gut) 0;max-width:1360px;width:100%;margin-inline:auto;text-shadow:0 0 3px #08070a80,0 0 16px #08070ae6}
+.hero-text p{text-wrap:pretty}
 .lead{font-size:clamp(19px,1.9vw,27px);line-height:1.3;font-weight:500;max-width:31em;text-wrap:pretty}
-.hint{max-width:32em}
-.stage{position:relative;margin-top:clamp(8px,2svh,24px)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.stage.flat{border-top:14px solid var(--felt);background:
+.hero .btn{background:var(--ivory);color:var(--ink);box-shadow:0 5px 0 #9d9287;text-shadow:none}
+.hero .btn:hover{box-shadow:0 3px 0 #9d9287}
+.hero-text>div>.links{margin-top:16px}
+.hint{max-width:32em;display:grid;gap:8px}
+.hint .links{margin-top:0;gap:0 22px}
+.hint button{background:none;border:0;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-shadow:inherit}
+#turn{min-height:3.1em}
+.stage.flat{margin-top:20px;border-top:12px solid var(--felt);background:
   repeating-linear-gradient(90deg,transparent 0 calc(100%/14 - 2px),var(--ink) 0 calc(100%/14)),var(--ivory)}
-.stage.flat canvas{display:none}
+.hero:has(.flat) canvas,.hero:has(.flat) #turn,.hero:has(.flat) .hint .links{display:none}
 @media(hover:none){.has-kb{display:none}}
+@media(hover:hover){.no-kb{display:none}}
+
+dialog{width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:6px 6px 22px 22px;padding:clamp(24px,5vw,44px);background:var(--ivory);color:var(--ink)}
+dialog::backdrop{background:#08070ad9}
+dialog h2{font-size:clamp(30px,5vw,46px)}
+dialog h2:focus{outline:0}
+dialog>*+*{margin-top:16px}
+#duet-plot svg{display:block;width:100%;height:auto;background:var(--lacquer);border-radius:8px}
+#duet-plot text{fill:var(--ivory);font:600 15px "Instrument Sans",system-ui,sans-serif}
 
 .asha{background:#0a5c3c;color:var(--ivory);padding-block:clamp(70px,10vw,150px)}
 .asha-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:6vw;align-items:center}
@@ -133,19 +151,23 @@ li:hover .head{scale:1.15}.on .head{scale:1.6}
 .about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 6vw;margin-top:clamp(-70px,-5vw,-20px);position:relative}
 .about-grid div{display:grid;gap:18px;align-content:start}
 .kit{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 5vw;margin-top:clamp(50px,6vw,90px)}
-.kit h3{color:#ff8fc4;margin-bottom:8px}
+.kit h3{color:#ffd21f;margin-bottom:8px}
 
-.contact{background:var(--pink);padding-block:clamp(80px,11vw,170px) 40px}
+.contact{background:var(--felt);color:var(--ivory);padding-block:clamp(80px,11vw,170px) 40px}
 .contact .wrap{display:grid;gap:26px}
+.contact .btn{background:var(--ivory);color:var(--ink)}
 .mail a{font:900 clamp(31px,9.6vw,150px)/1 var(--display);font-stretch:74%;letter-spacing:-.03em;text-decoration-thickness:.06em;transition:font-stretch .5s var(--ease)}
 .mail a:hover{font-stretch:84%}
 .contact .small{margin-top:60px;max-width:44em}
 
 @media(max-width:900px){
   .nav nav a:not([href='#work'],[href='#contact']){display:none}
-  .hero{grid-template-rows:auto auto minmax(330px,1fr)}
-  .hero h1{flex-direction:column;align-items:flex-start;gap:0;font-size:min(37vw,21svh);line-height:.84;padding-inline:var(--gut)}
-  .hero b{font-stretch:78%}
+  .hero{grid-template-rows:auto auto minmax(230px,1fr);padding-top:66px}
+  .stage{margin-top:-14px}.stage.flat{margin-top:16px}
+  .hero-text{gap:10px;padding-top:12px}.lead{font-size:clamp(17px,2.6vw,24px)}.hero-text>div>.links{margin-top:12px}
+  .hint{font-size:16px;line-height:1.45;gap:6px;max-width:none}#turn{min-height:1.45em}.hint .links{margin-top:0!important}
+  .hero h1{flex-direction:column;align-items:flex-start;gap:0;font-size:min(31vw,14.5svh);line-height:.84;padding-inline:var(--gut)}
+  .hero b{font-stretch:78%}.hero b.hit{font-stretch:92%}
   .hero-text{grid-template-columns:1fr}
   .asha-grid,.about-grid{grid-template-columns:1fr}
   .asha-demo{max-width:520px;padding-left:14%;margin-inline:auto;width:100%}
