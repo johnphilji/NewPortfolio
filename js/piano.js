@@ -52,5 +52,5 @@ export function piano(canvas, stage, words, { calm, onDown, onUp, onSize, onDraw
 
   new ResizeObserver(size).observe(stage.parentElement);
   new IntersectionObserver(([e]) => say('seen', e.isIntersecting)).observe(stage.parentElement); size();
-  return { down: m => say('down', m), up: m => say('up', m), hint: m => say('hint', m), get view() { return V; } };
+  return { down: m => say('down', m), up: m => say('up', m), get view() { return V; } };
 }

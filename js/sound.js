@@ -1,8 +1,7 @@
 // A real grand piano: 21 recordings (Salamander Grand by Alexander Holm, CC BY 3.0), the notes between them shifted by at most a semitone.
 // Everything is loaded and decoded ahead of time, so pressing a key only has to start a buffer.
 const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext, FIRST = 36, LAST = 96, tapes = new Map(), voices = [];
-let ctx, out, on = true, loading, late = null;
-export const setSound = v => { on = v; if (!v) voices.splice(0).forEach(s => fade(s, .05)); };
+let ctx, out, loading, late = null;
 
 function open() {
   if (ctx || !Ctx) return ctx;
@@ -27,7 +26,7 @@ export function load() {
 
 function fade(v, s) { const t = ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, s); v.src.stop(t + s * 7); }
 export function down(midi, gain = .9) {
-  if (!on || !open()) return; load();
+  if (!open()) return; load();
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* only on iPhones: a key you press sounds even with the silent switch on */ }
   if (ctx.state !== 'running') { late = [midi, performance.now(), gain]; return; }
   const near = FIRST + Math.round((Math.max(FIRST, Math.min(LAST, midi)) - FIRST) / 3) * 3, tape = tapes.get(near), g = ctx.createGain(); let src;
@@ -41,4 +40,3 @@ export function down(midi, gain = .9) {
   if (voices.length > 24) fade(voices.shift(), .03);
 }
 export function up(midi) { voices.forEach(v => { if (v.midi === midi && v.held) { v.held = false; fade(v, .3); } }); }
-export function play(midi, gain = .8, ms = 700) { down(midi, gain); setTimeout(() => up(midi), ms); }

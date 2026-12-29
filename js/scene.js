@@ -87,7 +87,7 @@ export function scene(canvas, { calm }) {
   const M = new Matrix4(), ink = new Color(), byMidi = new Map();
   function build() {
     sets.forEach(s => { s.on.removeFromParent(); s.in.removeFromParent(); s.on.dispose(); }); room.getObjectByName('bed')?.removeFromParent(); room.getObjectByName('felt')?.removeFromParent();
-    keys = V.keys.map(k => ({ ...k, down: 0, held: false, glow: 0, hint: 0, hintTo: 0, lit: new Color(shade(k.midi)) })); byMidi.clear(); keys.forEach(k => byMidi.set(k.midi, k));
+    keys = V.keys.map(k => ({ ...k, down: 0, held: false, glow: 0, lit: new Color(shade(k.midi)) })); byMidi.clear(); keys.forEach(k => byMidi.set(k.midi, k));
     sets = [false, true].map(black => {
       const list = keys.filter(k => k.black === black), on = new InstancedMesh(black ? bGeo : wGeo, black ? ebonyMat : ivoryMat, list.length), twin = new InstancedMesh(black ? bGeo : wGeo, pale, list.length);
       on.castShadow = on.receiveShadow = true; on.frustumCulled = twin.frustumCulled = false;
@@ -117,12 +117,11 @@ export function scene(canvas, { calm }) {
 
   function down(midi) {
     const k = byMidi.get(midi); if (!k) return;
-    k.held = true; k.glow = 1; k.hintTo = 0; openingTo = 0; quietAt = last;
+    k.held = true; k.glow = 1; openingTo = 0; quietAt = last;
     columns.push({ k, y0: 0, y1: .5, a: 1, on: true, age: 0, v: 2, seed: Math.random() }); if (columns.length > MAX - OPENING.length) columns.shift();
     awake = moved = true;
   }
   function up(midi) { const k = byMidi.get(midi); if (!k) return; k.held = false; columns.forEach(c => { if (c.k === k) c.on = false; }); awake = moved = true; }
-  function hint(midis) { keys.forEach(k => { const i = midis.indexOf(k.midi); k.hintTo = i < 0 ? 0 : 1 - i * .28; }); awake = true; }
 
   // Returns false once nothing is moving, so a page nobody touches costs nothing.
   function tick(t) {
@@ -135,7 +134,6 @@ export function scene(canvas, { calm }) {
     const dt = Math.min(real, .12), ease = r => 1 - Math.exp(-dt * r); let busy = !idle;
     for (const k of keys) {
       const to = k.held ? 1 : 0, d = to - k.down; if (Math.abs(d) > .002) { k.down += d * ease(to ? 55 : 16); moved = busy = true; } else k.down = to;
-      const h = k.hintTo - k.hint; if (Math.abs(h) > .004) { k.hint += h * ease(9); busy = true; } else k.hint = k.hintTo;
       if (!to && k.glow > 0) { k.glow = Math.max(0, k.glow - dt * 1.6); busy = true; }
     }
     if (opening !== openingTo) { opening = openingTo ? Math.min(1, opening + dt / 1.6) : Math.max(0, opening - dt / .9); busy = true; }
@@ -162,7 +160,7 @@ export function scene(canvas, { calm }) {
     for (const s of sets) {
       s.list.forEach((k, i) => {
         if (moved) { M.makeRotationX(k.down * .062); M.setPosition(k.x, s.y, -LEN / 2); s.on.setMatrixAt(i, M); }
-        s.on.setColorAt(i, ink.copy(s.base).lerp(k.lit, Math.max(k.glow * .85, k.hint * .5)));
+        s.on.setColorAt(i, ink.copy(s.base).lerp(k.lit, k.glow * .85));
       });
       if (moved) s.on.instanceMatrix.needsUpdate = true; s.on.instanceColor.needsUpdate = true;
     }
@@ -171,5 +169,5 @@ export function scene(canvas, { calm }) {
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(room, cam);
     moved = false; awake = busy; return awake || openingTo === 0;
   }
-  return { size, down, up, hint, tick, dispose: () => renderer.dispose(), get quality() { return quality; } };
+  return { size, down, up, tick, dispose: () => renderer.dispose(), get quality() { return quality; } };
 }

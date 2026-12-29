@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>John Philji</title>
+<title>John Philji, software and AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="John Jacob Philji is a computer engineering student in Mumbai who builds voice, AI and web apps. This portfolio is a piano: play it, and every key opens a project.">
+<meta name="description" content="John Jacob Philji is a computer engineering student in Mumbai who builds software that shows its working: voice, AI and web apps.">
 <meta name="theme-color" content="#08070a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="John Philji">
-<meta property="og:description" content="Computer engineering student in Mumbai. This portfolio is a piano: every key opens a project.">
+<meta property="og:description" content="I build software that shows its working. Computer engineering student in Mumbai.">
 <meta property="og:image" content="https://johnphilji.github.io/NewPortfolio/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -21,56 +21,41 @@
 <a class="skip" href="#work">Skip to the work</a>
 
 <header class="nav">
+  <a class="brand" href="#top">John Philji</a>
   <nav aria-label="Main">
-    <a href="#top">Piano</a>
-    <a href="#asha">ASHA Saathi</a>
     <a href="#work">Work</a>
-    <a href="#story">Story</a>
+    <a href="#about">About</a>
+    <a href="resume.html">Résumé</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button id="sound" type="button" aria-pressed="true">Sound on</button>
 </header>
 
 <main>
 <section class="hero" id="top">
   <picture><source media="(max-width:900px) and (orientation:portrait)" srcset="assets/img/still-tall.webp"><img class="still" src="assets/img/still-wide.webp" alt="" fetchpriority="high"></picture>
-  <canvas id="piano" aria-label="A playable piano keyboard with beams of coloured light" role="img"></canvas>
+  <canvas id="piano" aria-label="A piano you can play with your mouse, fingers or keyboard" role="img"></canvas>
   <div class="hero-text">
     <h1 aria-label="John Philji"><span class="word" aria-hidden="true"><b>J</b><b>o</b><b>h</b><b>n</b></span> <span class="word" aria-hidden="true"><b>P</b><b>h</b><b>i</b><b>l</b><b>j</b><b>i</b></span></h1>
-    <p class="lead">I build software that listens: a voice app for village health workers, AI agents that read regulations, and a snow globe that runs Secret Santa.</p>
+    <p class="lead">I build software that shows its working: a voice app for village health workers, agents that track financial rules, and loan decisions that explain themselves.</p>
     <p class="who">Computer engineering student in Mumbai. 5th at a national agentic AI hackathon.</p>
-    <p class="links"><a class="btn" href="#work">See the work</a><a href="resume.html">One-page résumé</a></p>
-  </div>
-  <div class="play">
-    <p id="turn" aria-live="polite">This piano works. <span class="has-kb">Click a key, or type A to K.</span><span class="no-kb">Tap a few keys.</span></p>
-    <p class="tools" id="tools"><button id="answer" type="button">Let it answer</button><button id="share" type="button">Share this tune</button><button id="how" type="button">How does it answer?</button></p>
+    <p class="links"><a class="btn" href="#work">See the work</a><a href="resume.html">Résumé</a></p>
   </div>
   <div class="stage" id="stage"><div id="labels" aria-hidden="true"></div></div>
 </section>
-
-<dialog id="duet" aria-labelledby="duet-h">
-  <h2 id="duet-h" tabindex="-1" autofocus>It learns from your last few notes</h2>
-  <p>The piano writes down every jump you make from one note to the next. When you press “Let it answer”, it builds a reply from those same jumps, with your own rhythm.</p>
-  <p>One rule makes it sound like an answer: the reply has to land on the note you started with. It works that rule out backwards from the last note, so it never gets stuck on the way.</p>
-  <div id="duet-plot"></div>
-  <p class="small">The idea is François Pachet’s Continuator, published in 2002 at Sony CSL. This version is about 70 lines of plain JavaScript. It runs in your browser, and nothing you play leaves the page unless you share it. Read <a href="https://arxiv.org/abs/2006.09232">the paper on how it grew</a> or <a href="https://github.com/johnphilji/NewPortfolio/blob/main/js/duet.js">the code</a>.</p>
-  <form method="dialog"><button class="btn">Back to the piano</button></form>
-</dialog>
 
 <section class="asha" id="asha">
   <div class="wrap asha-grid">
     <div class="asha-copy">
       <h2>She talks. The form fills itself.</h2>
-      <p class="big">ASHA workers care for mothers and newborns door to door, then copy every visit into paper registers. ASHA Saathi lets her say it once, in Hindi, Hinglish, English or Marathi.</p>
-      <p>I didn't let an AI model fill in health records, because a model can invent a blood pressure. The app uses rules instead: it shows the words behind each value, and when something is missing, it asks.</p>
+      <p class="big">ASHA workers visit mothers and newborns at home, then copy every visit into paper registers. ASHA Saathi lets them say it once, in Hindi, Hinglish, English or Marathi.</p>
+      <p>A health record can't contain a guess, so I used rules instead of an AI model. Every value shows the words it came from, and if something is missing, the app asks.</p>
       <dl class="facts">
-        <div><dt>Built by</dt><dd>One person</dd></div>
-        <div><dt>Scaler × Wispr Flow finale</dt><dd>Top 500 teams</dd></div>
-        <div><dt>Automated tests</dt><dd>790</dd></div>
-        <div><dt>Hindi speech with no internet</dt><dd>Works</dd></div>
+        <div><dt>automated tests</dt><dd>790</dd></div>
+        <div><dt>Hindi speech recognition</dt><dd>Offline</dd></div>
+        <div><dt>teams, Scaler × Wispr Flow finale</dt><dd>Top 500</dd></div>
       </dl>
-      <p class="links"><a class="btn" href="https://wispr-flow-hackathon.vercel.app">Try the app</a><a href="https://github.com/johnphilji/Wispr_flow_Hackathon">Read the code</a></p>
-      <p class="small">A working prototype with demo data. Testing it with real ASHA workers is the next step.</p>
+      <p class="links"><a class="btn" href="https://wispr-flow-hackathon.vercel.app">Try the app</a><a href="https://github.com/johnphilji/Wispr_flow_Hackathon">Code</a></p>
+      <p class="small">Built solo. A working prototype with demo data; testing with ASHA workers is next.</p>
     </div>
     <div class="asha-demo">
       <img class="phone" src="assets/img/asha-home.webp" width="620" height="1342" alt="ASHA Saathi home screen in Hindi, with a button to speak and a patient flagged for referral" loading="lazy">
@@ -83,69 +68,53 @@
           <tr data-f="weight"><th scope="row">Weight</th><td><s>56 kg</s> <ins>54 kg</ins></td></tr>
           <tr data-f="bp"><th scope="row">Blood pressure</th><td>148/96 <em>Refer</em></td></tr>
         </table>
-        <form id="try">
-          <label for="say">Now type a visit of your own</label>
-          <div class="row"><input id="say" name="say" type="text" autocomplete="off" maxlength="220" placeholder="Meena, 28 hafte, wajan 51 kilo, BP 120 by 80"><button type="submit">Fill the form</button></div>
-        </form>
-        <p class="small" id="try-note">Sunita is made up. This box is a simplified version of the idea, running in your browser. It is a demo, not medical advice.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="work" id="work">
-  <div class="wrap work-head">
-    <h2>One octave of work</h2>
-    <p>Twelve notes, twelve projects. Press a key<span class="swipe">, or swipe</span>.</p>
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="tiles" id="tiles"></div>
+    <h3 class="more-h">Also built</h3>
+    <ul class="more" id="more"></ul>
   </div>
-  <div class="felt" aria-hidden="true"></div>
-  <div class="index" id="index" role="group" aria-label="Pick a project"></div>
-  <div class="octave" id="octave"></div>
 </section>
 
 <section class="story" id="story">
-  <div class="wrap story-head">
-    <h2>The score so far</h2>
-    <button class="btn" id="play-story" type="button">Play the years</button>
-  </div>
-  <div class="score" id="score" tabindex="0" role="region" aria-label="Timeline, scrolls sideways"><ol id="notes"></ol></div>
+  <div class="wrap"><h2>Milestones</h2></div>
+  <ol class="score" id="notes"></ol>
 </section>
 
 <section class="about" id="about">
-  <picture>
-    <source media="(max-width: 700px)" srcset="assets/img/john-sm.webp">
-    <img src="assets/img/john.webp" width="2200" height="1654" alt="John sitting back on a long pink sofa under a neon sign, arms stretched out, wearing sunglasses" loading="lazy">
-  </picture>
   <div class="wrap about-grid">
-    <h2>Music taught me discipline and detail. I build with both.</h2>
-    <div>
-      <p class="big">I'm John Jacob Philji, a third-year B.Tech student at Fr. Conceicao Rodrigues College of Engineering, Mumbai, with a CGPI of 8.3 out of 10.</p>
-      <p>I like hackathons because they force a decision: what is the smallest thing that would really help someone? I often build with my team, StrawHats, and I sit on the council of the CRCE Rocket Team. This winter I'm an IT intern at VDA Infosolutions, learning how servers, storage, networks and cloud fit together.</p>
+    <img class="portrait" src="assets/img/john-portrait.webp" width="960" height="1200" alt="John sitting back on a long sofa, wearing sunglasses" loading="lazy">
+    <div class="about-copy">
+      <h2>Music taught me discipline and detail. I build with both.</h2>
+      <p class="big">I'm John Jacob Philji, a third-year computer engineering student at Fr. Conceicao Rodrigues College of Engineering, Mumbai, with a CGPI of 8.3 out of 10.</p>
+      <p>I like hackathons because they force a decision: what is the smallest thing that would really help someone? I often build with my team, StrawHats, and I sit on the council of the CRCE Rocket Team. This winter I'm an IT intern at VDA Infosolutions. I've also completed all eight grades of Keyboard at Trinity College London.</p>
     </div>
-  </div>
-  <div class="wrap kit">
-    <div><h3>Published</h3><p><em>A Review and Conceptual Architecture for Responsible Artificial Intelligence</em>, International Journal of Engineering Research &amp; Technology, 2026.</p></div>
-    <div><h3>AI and data</h3><p>LangChain, RAG, Gemini API, ChromaDB, scikit-learn, explainable AI, fairness audits, Pandas, NumPy</p></div>
-    <div><h3>Web and backend</h3><p>React, Next.js, TypeScript, offline-first apps, FastAPI, Node.js, PostgreSQL, Supabase, Firebase</p></div>
-    <div><h3>Languages and tools</h3><p>Python, JavaScript, C++, SQL, Dart with Flutter, Git, Figma, Blender, ESP32</p></div>
-    <div><h3>Certificates</h3><p>Google Cloud Engineering Certificate. AWS Academy Cloud Foundations. SQL, Basic and Intermediate. Python for Everybody, University of Michigan.</p></div>
-    <div><h3>At the keyboard</h3><p>All eight grades of Keyboard, Trinity College London.</p></div>
+    <dl class="kit">
+      <div><dt>Published</dt><dd><em>A Review and Conceptual Architecture for Responsible Artificial Intelligence</em>, International Journal of Engineering Research &amp; Technology, 2026</dd></div>
+      <div><dt>AI and data</dt><dd>LangChain, RAG, Gemini API, ChromaDB, scikit-learn, explainable AI, Pandas, NumPy</dd></div>
+      <div><dt>Web and backend</dt><dd>React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase, Firebase</dd></div>
+      <div><dt>Languages and tools</dt><dd>Python, JavaScript, C++, SQL, Dart with Flutter, Git, Figma, ESP32</dd></div>
+      <div><dt>Certificates</dt><dd>Google Cloud Engineering, AWS Academy Cloud Foundations</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Got a problem worth a&nbsp;weekend?</h2>
+    <h2>Have a role or a project in&nbsp;mind?</h2>
     <p class="mail"><a href="mailto:johnphilji@gmail.com">johnphilji<wbr>@gmail.com</a></p>
-    <p class="big tune-ask">Or <a href="#top">play me something</a> and send the link.</p>
     <p class="links">
       <button class="btn" id="copy" type="button">Copy email</button>
-      <a href="resume.html">Résumé</a>
       <a href="https://www.linkedin.com/in/john-philji">LinkedIn</a>
       <a href="https://github.com/johnphilji">GitHub</a>
-      <a href="https://instagram.com/johnphilji">Instagram</a>
     </p>
-    <p class="small">The colours borrow an idea from the composer Scriabin, who gave every note its own. The piano sound is Alexander Holm’s <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a>, shortened, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+    <p class="small">Piano sound: <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</p>
   </div>
 </section>
 </main>
