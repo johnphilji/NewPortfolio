@@ -1,5 +1,9 @@
-import { white, black, story, noteColors } from './data.js';
-import { play, setSound } from './sound.js';
+import { white, black, story } from './data.js';
+import { down, up, play, load, setSound } from './sound.js';
+import { shade } from './color.js';
+import { piano } from './piano.js';
+import { read, write } from './tune.js';
+import { readVisit } from './visit.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,52 +16,70 @@ soundBtn.onclick = () => {
   soundBtn.setAttribute('aria-pressed', on); soundBtn.textContent = on ? 'Sound on' : 'Sound off'; setSound(on);
 };
 
-/* Hero: every key stretches the letter above it. Stop playing and the piano answers. */
-const letters = $$('.hero h1 b'), hero = $('.hero'), turn = $('#turn'), invite = turn.innerHTML;
-let keyboard, phrase = [], duet = null, pause, tint = () => '#fff', turns = 0;
-function onPress(midi, x, who) {
-  const l = letters[Math.min(letters.length - 1, Math.floor(x * letters.length))];
-  if (!calm) { l.style.setProperty('--k', tint(midi)); l.classList.add('hit'); clearTimeout(l.t); l.t = setTimeout(() => l.classList.remove('hit'), 240); }
-  if (who === 'idle') return;
-  play(midi, who === 'you' ? .3 : .24);
-  if (who === 'you') heard(midi);
+/* Hero: a piano that only plays when you do. Each note paints the next letter of the name. */
+const letters = $$('.hero h1 b'), hero = $('.hero'), turn = $('#turn'), tools = $('#tools'), invite = turn.innerHTML;
+const typed = "awsedftgyhujkolp;'"; // C4 upwards, like a keyboard laid over your keyboard
+let keyboard, brain, duet = null, tape = [], painted = 0, replying = 0, turns = 0, gift = null, settle;
+const tell = html => { turn.innerHTML = html; };
+function sounded(midi, who) {
+  down(midi, who === 'you' ? .9 : .75);
+  const l = letters[painted++ % letters.length]; l.style.color = shade(midi); clearTimeout(l.t); l.t = setTimeout(() => { l.style.color = ''; }, 2600);
+  if (who !== 'you') return;
+  if (replying) hush();
+  const at = performance.now(); if (tape.length && at - tape.at(-1).at > 5000) tape = [];
+  tape.push({ midi, at }); if (tape.length > 200) tape.shift();
+  clearTimeout(settle); settle = setTimeout(() => { // wait for a pause before changing any words
+    if (tape.length >= 4) { tools.classList.add('on'); tell('<strong>Nice tune.</strong> Now you can:'); }
+  }, 500);
 }
-function heard(midi) {
-  const at = performance.now();
-  if (replying) { replying = 0; keyboard.hint([]); phrase = []; } // you can always interrupt
-  if (phrase.length && at - phrase.at(-1).at > 4000) phrase = [];
-  phrase.push({ midi, at }); clearTimeout(pause);
-  turn.textContent = phrase.length < 3 ? 'Keep going, a few more notes.' : 'Stop whenever you like.';
-  pause = setTimeout(phrase.length < 3 ? () => { turn.innerHTML = invite; } : reply, phrase.length < 3 ? 5000 : 1150);
-}
-let replying = 0;
-async function reply() {
-  const mine = phrase, me = replying = ++turns, notes = brain.answer(mine); phrase = [];
-  brain.learn(mine.map(n => n.midi), 2); duet = { mine, notes };
-  turn.innerHTML = '<strong>Its turn.</strong> Watch the glowing keys.';
-  keyboard.hint(notes.slice(0, 3).map(n => n.midi)); await wait(520);
+const hush = () => { replying = 0; keyboard.hint([]); $('#answer').textContent = gift ? 'Play the tune' : 'Let it answer'; };
+async function perform(notes, done) { // only ever runs from a button, and any note you play stops it
+  const me = replying = ++turns; $('#answer').textContent = 'Stop';
+  keyboard.hint(notes.slice(0, 3).map(n => n.midi)); await wait(450);
   for (let i = 0; i < notes.length; i++) {
     await wait(notes[i].wait); if (replying !== me) return;
-    keyboard.press(notes[i].midi, 'piano', Math.min(notes[i].hold, 700));
+    const { midi, hold } = notes[i]; sounded(midi, 'piano'); keyboard.down(midi); setTimeout(() => { up(midi); keyboard.up(midi); }, hold);
     keyboard.hint(notes.slice(i + 1, i + 4).map(n => n.midi));
   }
-  await wait(700); if (replying !== me) return;
-  replying = 0; turn.innerHTML = '<strong>Your turn.</strong> It ended on your first note.';
+  await wait(700); if (replying === me) { gift = null; hush(); tell(done); }
 }
-let brain;
-Promise.all([import('./piano.js'), import('./duet.js')]).then(([m, d]) => {
-  brain = d; const css = {}; tint = n => css[n] ||= m.colorOf(n).getStyle();
-  keyboard = m.piano($('#piano'), $('#stage'), $('.hero-text'), { calm, onPress });
-}).catch(() => { $('#stage').classList.add('flat'); });
-const typed = "awsedftgyhujkolp;'";
+$('#answer').onclick = async () => {
+  if (replying) { hush(); return tell(invite); }
+  if (gift) return perform(gift, 'That was it. <span class="has-kb">Click the keys</span><span class="no-kb">Tap the keys</span> to play one back.');
+  const mine = tape.slice(); if (mine.length < 2) return;
+  brain ||= await import('./duet.js'); const notes = brain.answer(mine);
+  brain.learn(mine.map(n => n.midi), 2); duet = { mine, notes };
+  tell('<strong>Its turn.</strong> The glowing keys come next.'); perform(notes, '<strong>Your turn.</strong> It ended on your first note.');
+};
+$('#share').onclick = async e => {
+  const url = `${location.origin}${location.pathname}#tune=${write(tape)}`, b = e.currentTarget;
+  try {
+    if (navigator.share && matchMedia('(hover: none)').matches) await navigator.share({ title: 'A tune on John Philji’s piano', url });
+    else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Share this tune'; }, 2200); }
+  } catch (x) { if (x.name !== 'AbortError') { history.replaceState(null, '', url); tell('Copy the address of this page: your tune is in it.'); } }
+};
+try {
+  keyboard = piano($('#piano'), $('#stage'), $$('.hero h1, .lead, #turn'), { calm, onDown: m => sounded(m, 'you'), onUp: up, onSize: label, onDrawn: () => hero.classList.add('drawn'), onFail: () => hero.classList.add('flat') });
+  const sent = read((location.hash.match(/^#tune=([\w-]+)$/) || [])[1] || '');
+  if (sent.length) { gift = sent; tell('<strong>Someone sent you a tune.</strong>'); $('#answer').textContent = 'Play the tune'; tools.classList.add('on', 'gift'); }
+} catch { hero.classList.add('flat'); }
+// Fetch the recordings once the page itself has arrived, unless the visitor is saving data.
+if (!navigator.connection?.saveData) addEventListener('load', () => setTimeout(load, 200));
+
+const pressed = new Map();
+function label(V) { // the letter to type, printed on each key
+  $('#labels').innerHTML = [...typed].map((c, i) => {
+    const k = V.keys.find(k => k.midi === 60 + i); if (!k) return ''; const [x, y] = V.at(k.x, k.black ? 1.1 : .48, k.black ? .15 : 2.3);
+    return x < 12 || x > V.w - 12 ? '' : `<i class="${k.black ? 'b' : ''}" style="left:${x.toFixed(1)}px;bottom:${(V.h - y).toFixed(1)}px">${c.toUpperCase()}</i>`;
+  }).join('');
+}
 addEventListener('keydown', e => {
   if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || $('#duet').open || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  const i = typed.indexOf(e.key.toLowerCase());
-  if (i >= 0 && e.key.length === 1 && !(keyboard && hero.getBoundingClientRect().bottom > 80 && keyboard.press(60 + i))) play(60 + i);
+  const i = e.key.length === 1 ? typed.indexOf(e.key.toLowerCase()) : -1; if (i < 0 || hero.getBoundingClientRect().bottom < 120) return;
+  pressed.set(e.code, 60 + i); sounded(60 + i, 'you'); keyboard?.down(60 + i);
 });
-const rest = $('#rest');
-if (calm) rest.hidden = true;
-rest.onclick = () => { const on = rest.getAttribute('aria-pressed') !== 'true'; rest.setAttribute('aria-pressed', on); rest.textContent = on ? 'Let it play by itself' : 'Pause the piano'; keyboard?.rest(on); };
+const release = code => { const m = pressed.get(code); if (m === undefined) return; pressed.delete(code); up(m); keyboard?.up(m); };
+addEventListener('keyup', e => release(e.code)); addEventListener('blur', () => [...pressed.keys()].forEach(release));
 
 $('#how').onclick = () => {
   const { mine, notes } = duet || { mine: [60, 62, 64, 67, 69, 67].map(midi => ({ midi })), notes: [64, 65, 67, 64, 62, 60].map(midi => ({ midi })) };
@@ -66,14 +88,14 @@ $('#how').onclick = () => {
   $('#duet-plot').innerHTML = `<svg viewBox="0 0 ${w} 214" role="img" aria-label="Your notes on the left, the reply on the right, ending on the note you started with">
     <text x="24" y="32">${duet ? 'You played' : 'Say you play this'}</text><text x="${x(half) - 10}" y="32">It ${duet ? 'answered' : 'might answer'}</text>
     ${all.slice(1).map((n, i) => i === half - 1 ? '' : `<line x1="${x(i)}" y1="${y(all[i].midi)}" x2="${x(i + 1)}" y2="${y(n.midi)}" stroke="#fff6ec" stroke-opacity=".45" stroke-width="2"/>`).join('')}
-    ${all.map((n, i) => `<circle cx="${x(i)}" cy="${y(n.midi)}" r="${i === all.length - 1 || n === mine[0] ? 13 : 8}" fill="${tint(n.midi)}"/>`).join('')}
+    ${all.map((n, i) => `<circle cx="${x(i)}" cy="${y(n.midi)}" r="${i === all.length - 1 || n === mine[0] ? 13 : 8}" fill="${shade(n.midi)}"/>`).join('')}
     <text x="${w - 24}" y="204" text-anchor="end">${(goal - all.at(-1).midi) % 12 ? '' : 'Both big dots are the same note'}</text></svg>`;
   $('#duet').showModal();
 };
 
 /* ASHA Saathi: the demo sentence, word by word */
 const speech = [['Aaj Sunita ke ghar gayi.', 'name'], ['Battis hafte.', 'weeks'], ['Wajan chhappan kilo,', 'weight'], ['nahi nahi, wajan chauvan kilo.', 'fix'], ['Blood pressure ek sau adtalis bata chhiyanve.', 'bp']];
-const said = $('#said'), visit = $('#visit'), replay = $('#replay');
+const said = $('#said'), visit = $('#visit');
 said.innerHTML = speech.map(([s, f]) => `<span data-s="${f}">${s.split(' ').map(w => `<i>${w}</i>`).join(' ')}</span>`).join(' ');
 let run = 0;
 async function speak() {
@@ -88,7 +110,17 @@ async function speak() {
     await wait(420); if (me !== run) return;
   }
 }
-replay.onclick = speak;
+$('#try').onsubmit = e => { // the visitor's own sentence, read by the same kind of rules
+  e.preventDefault(); const text = $('#say').value.trim(); if (!text) return $('#say').focus();
+  run++; visit.classList.remove('live'); const got = readVisit(text), names = { name: 'Name', weeks: 'Pregnancy', weight: 'Weight', bp: 'Blood pressure' }; let at = 0;
+  said.replaceChildren(...Object.values(got).sort((a, b) => a.from - b.from).flatMap(v => { const m = document.createElement('mark'), plain = text.slice(at, v.from); m.textContent = text.slice(v.from, v.to); at = v.to; return [plain, m]; }), text.slice(at));
+  for (const f in names) {
+    const cell = $(`tr[data-f="${f}"] td`, visit), v = got[f]; cell.className = v ? '' : 'ask'; cell.textContent = '';
+    if (!v) { cell.textContent = 'Not said, so the app asks'; continue; }
+    if (v.was) { const s = document.createElement('s'); s.textContent = v.was; cell.append(s, ' '); }
+    cell.append(v.value); if (v.refer) { const em = document.createElement('em'); em.textContent = 'Refer'; cell.append(' ', em); }
+  }
+};
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); speak(); } }, { threshold: .5 }).observe(visit);
 
 /* Work: one octave */
@@ -135,7 +167,7 @@ notes.innerHTML = story.map(s => `<li style="--s:${s.step};--c:${s.color || '#1a
   <span class="head${s.step > 4 ? ' down' : ''}" aria-hidden="true"></span>
   <div><time>${s.when}</time><h3>${s.what}</h3><p>${s.more}</p></div></li>`).join('');
 const items = $$('li', notes), playBtn = $('#play-story');
-const ring = i => { items.forEach(n => n.classList.remove('on')); items[i].classList.add('on'); play(story[i].midi, .28); };
+const ring = i => { items.forEach(n => n.classList.remove('on')); items[i].classList.add('on'); play(story[i].midi); };
 items.forEach((li, i) => { li.onclick = () => ring(i); });
 let playing = 0;
 const stop = () => { playing = 0; playBtn.textContent = 'Play the years'; items.forEach(n => n.classList.remove('on')); };
