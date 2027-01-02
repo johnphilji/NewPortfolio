@@ -9,7 +9,7 @@ export const projects = [
     img: 'pyroclass.svg', alt: 'Dots across India, each one a satellite heat detection, dense along the north-east and central forests', fit: 'whole', links: [['Code', gh + 'SAnto-spec/pyroclass']] },
   { note: 'D', name: 'Swarm AI', color: '#ffd21f', line: 'Six agents that read the rulebook',
     text: 'Watches RBI, SEBI and MCA for new circulars, compares each one with company policy, and reports which departments it affects.',
-    by: 'Team, HackArena 2.0. I worked on the agent pipeline, the dashboard and the email reports', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
+    by: 'Team, SunHacks 2K26. I worked on the agent pipeline, the dashboard and the email reports', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
     img: 'swarm.webp', alt: 'Swarm AI landing page: The swarm is watching', links: [['Code', gh + 'armaan-syed/Swarm_AI']] },
   { note: 'E', name: 'Secret Santa', color: '#7fd0ff', line: 'A fair draw for a big family',
     text: 'Cousins join on their phones, the host shakes a snow globe, and everyone gets a match that only they can see.',
