@@ -1,15 +1,15 @@
 // Everything you'd want to edit lives here: projects, colours and the timeline.
-const gh = 'https://github.com/';
+const gh = 'https://github.com/', paper = 'https://www.ijert.org/a-review-and-conceptual-architecture-for-responsible-artificial-intelligence-ijertv15is020342';
 
 // The white keys, C to B. `ink` is only needed where dark text would not read on the colour.
 export const projects = [
   { note: 'C', name: 'PyroClass', color: '#f0402c', line: 'Forest fire, or factory?',
     text: 'Sorts NASA heat detections over India into wildfires and industrial sites, and shows its reasons. About 90% accurate on weakly labelled test data.',
-    by: 'Team, Smart India Hackathon problem', tech: 'XGBoost, SHAP, FastAPI, PostGIS, React',
+    by: 'Team of six, for a Smart India Hackathon problem. I built the satellite data and map context the model learns from', tech: 'XGBoost, SHAP, FastAPI, PostGIS, React',
     img: 'pyroclass.svg', alt: 'Dots across India, each one a satellite heat detection, dense along the north-east and central forests', fit: 'whole', links: [['Code', gh + 'SAnto-spec/pyroclass']] },
   { note: 'D', name: 'Swarm AI', color: '#ffd21f', line: 'Six agents that read the rulebook',
     text: 'Watches RBI, SEBI and MCA for new circulars, compares each one with company policy, and reports which departments it affects.',
-    by: 'Team, HackArena 2.0', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
+    by: 'Team, HackArena 2.0. I worked on the agent pipeline, the dashboard and the email reports', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
     img: 'swarm.webp', alt: 'Swarm AI landing page: The swarm is watching', links: [['Code', gh + 'armaan-syed/Swarm_AI']] },
   { note: 'E', name: 'Secret Santa', color: '#7fd0ff', line: 'A fair draw for a big family',
     text: 'Cousins join on their phones, the host shakes a snow globe, and everyone gets a match that only they can see.',
@@ -26,7 +26,7 @@ export const projects = [
   { note: 'A', name: 'Responsible AI', color: '#8cf0ae', line: 'A loan decision that explains itself',
     text: 'Runs one application through a black-box model and a readable scorecard, then changes details like gender or location to check for bias.',
     by: 'Alongside my published paper', tech: 'Python, FastAPI, scikit-learn, Gemini',
-    img: 'responsible-ai.webp', alt: 'Loan form beside a black-box model that says declined and a scorecard engine', links: [['Code', gh + 'johnphilji/Responsible-AI']] },
+    img: 'responsible-ai.webp', alt: 'Loan form beside a black-box model that says declined and a scorecard engine', links: [['Read the paper', paper], ['Code', gh + 'johnphilji/Responsible-AI']] },
   { note: 'B', name: 'Next project', color: '#4a6bff', ink: '#fff', line: 'The seventh note always sounds unfinished.',
     text: 'Play B and your ear waits for the note after it. This key is waiting too. It’s for whatever I build next, and that could be with you.',
     links: [['Email me', 'mailto:johnphilji@gmail.com']] },

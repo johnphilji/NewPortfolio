@@ -30,6 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav nav{display:flex;gap:clamp(18px,2.6vw,38px)}
 .nav a{display:inline-flex;align-items:center;min-height:60px;text-decoration:none;font-weight:600;font-size:16px}
 .nav nav a:hover{text-decoration:underline}
+.nav [aria-current]{box-shadow:inset 0 -4px 0 var(--felt)}
 .nav .brand{font:850 23px/1 var(--display);font-stretch:88%;letter-spacing:-.01em;visibility:hidden}
 .solid .brand{visibility:visible}
 
@@ -69,18 +70,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts dt{font-size:15px;line-height:1.35;margin-top:6px;max-width:11em}
 .asha-demo{position:relative;display:grid;justify-items:end;padding-left:18%}
 .phone{width:min(82%,350px);border-radius:38px;border:9px solid var(--ink);box-shadow:0 40px 70px -20px #00251699}
-.visit{position:absolute;left:0;bottom:7%;width:min(66%,370px);background:var(--ivory);color:var(--ink);border-radius:6px 6px 20px 20px;padding:22px 22px 14px;box-shadow:0 26px 50px -14px #001a0fcc}
-.said{min-height:7.6em;font-size:18px;line-height:1.5;font-weight:500}
-.said i{font-style:normal}
-.live .said i{opacity:.16;transition:opacity .2s}.live .said i.in{opacity:1}
-.visit table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
-.visit th,.visit td{text-align:left;padding:9px 0;border-top:1px solid #1a061226}
-.visit th{font-weight:400;width:44%}.visit td{font-weight:700}
+.visit{position:absolute;left:0;top:23%;width:min(66%,370px);background:var(--ivory);color:var(--ink);border-radius:6px 6px 20px 20px;padding:22px 22px 14px;box-shadow:0 26px 50px -14px #001a0fcc}
+.tongues{display:flex;gap:0 12px;margin:-10px 0 6px}
+.tongues button{min-width:44px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:#150b12b3}
+.tongues [aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -9px 0 -6px #0a7a4c}
+.visit label{display:block;font-size:14px;line-height:1.4;color:#150b12b3}
+.said{display:grid;margin-top:8px;background:#fff;border-radius:8px;box-shadow:inset 0 0 0 1.5px #150b1240;font-size:18px;line-height:1.5;font-weight:500}
+.marks,.said textarea{grid-area:1/1;font:inherit;letter-spacing:inherit;white-space:pre-wrap;overflow-wrap:break-word;margin:0;padding:11px 13px}
+.marks{min-height:calc(7.5em + 22px);pointer-events:none}
+.marks i{font-style:normal;opacity:.18}
+.marks mark{background:#c5f5d5;color:inherit;border-radius:3px;box-shadow:0 0 0 2px #c5f5d5;transition:background .15s,box-shadow .15s}
+.marks mark.on{background:#5fdc8d;box-shadow:0 0 0 2px #5fdc8d}
+.said textarea{display:block;width:100%;height:100%;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:var(--ink);-webkit-text-fill-color:transparent;appearance:none}
+.said:focus-within{box-shadow:inset 0 0 0 2.5px #0a7a4c}
+.visit table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.visit th,.visit td{text-align:left;vertical-align:top;padding:8px 0;border-top:1px solid #1a061226}
+.visit th{font-weight:400;width:42%}.visit td{font-weight:700}
+.visit s{opacity:.55;font-weight:500}
 .visit ins{text-decoration:none;background:#8cf0ae;padding:1px 7px;border-radius:4px}
-.visit em{font-style:normal;background:#f0402c;padding:1px 8px;border-radius:4px;margin-left:6px}
-.live td{opacity:0;transform:translateY(6px);transition:.35s var(--ease)}.live .in td{opacity:1;transform:none}
-.live s{text-decoration-color:transparent}.live .fixed s{text-decoration-color:currentColor;opacity:.55}
-.live ins{opacity:0}.live .fixed ins{opacity:1;transition:opacity .3s}
+.visit em{font-style:normal;white-space:nowrap;background:#c5261a;color:#fff;padding:1px 8px;border-radius:4px;margin-left:6px}
+.visit .ask{background:#ffd21f;color:var(--ink)}
+.visit td span{font-weight:400;color:#150b1299}
+.visit small{display:block;margin-top:3px;font-size:13px;line-height:1.35;font-weight:400;color:#150b12b3}
+.visit .new td{animation:fill .4s var(--ease)}
+@keyframes fill{from{opacity:0;transform:translateY(6px)}}
 
 /* work: one octave. White keys open a project, black keys play a note and send up its light */
 .work{display:flex;flex-direction:column;min-height:100svh;background:var(--ink);color:var(--ivory)}
@@ -164,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .asha-copy h2,.asha-copy .big{order:-2}
   .asha-demo{order:-1;display:block;padding:0;width:100%;max-width:520px;margin:12px auto 16px}
   .phone{width:80%;height:300px;object-fit:cover;object-position:0 0;margin:0 auto -104px;border-radius:34px 34px 0 0;border-bottom:0;box-shadow:none}
-  .visit{position:relative;bottom:auto;width:100%;padding:20px 20px 12px;border-radius:8px 8px 20px 20px}
+  .visit{position:relative;top:auto;width:100%;padding:20px 20px 12px;border-radius:8px 8px 20px 20px}
   .visit th{width:42%}
   .facts{gap:16px 18px;margin-block:4px}
   .facts dd{font-size:clamp(19px,5.6vw,30px)}

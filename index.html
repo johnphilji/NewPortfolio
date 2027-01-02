@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://johnphilji.github.io/">
 <meta property="og:image" content="https://johnphilji.github.io/assets/img/og.jpg">
 <link rel="canonical" href="https://johnphilji.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Jacob Philji","alternateName":"John Philji","url":"https://johnphilji.github.io/","description":"Computer engineering student in Mumbai who builds AI and voice apps","affiliation":{"@type":"CollegeOrUniversity","name":"Fr. Conceicao Rodrigues College of Engineering"},"sameAs":["https://github.com/johnphilji","https://www.linkedin.com/in/john-philji"]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,14 +61,20 @@
     <div class="asha-demo">
       <img class="phone" src="assets/img/asha-home.webp" width="620" height="1342" alt="ASHA Saathi home screen in Hindi, with a button to speak and a patient flagged for referral" loading="lazy">
       <div class="visit" id="visit">
-        <p class="said" id="said" lang="hi-Latn"></p>
+        <div class="tongues" role="group" aria-label="Say it in"></div>
+        <label for="said">Edit this visit. The app’s own rules fill the form.</label>
+        <div class="said"><div class="marks" aria-hidden="true">Aaj Sunita ke ghar gayi. Battis hafte. Wajan chhappan kilo, nahi nahi, wajan chauvan kilo. Blood pressure ek sau adtalis bata chhiyanve.</div><textarea id="said" lang="hi-Latn" rows="5" readonly spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">Aaj Sunita ke ghar gayi. Battis hafte. Wajan chhappan kilo, nahi nahi, wajan chauvan kilo. Blood pressure ek sau adtalis bata chhiyanve.</textarea></div>
         <table>
-          <caption class="vh">Fields filled from the spoken sentence</caption>
-          <tr data-f="name"><th scope="row">Name</th><td>Sunita</td></tr>
-          <tr data-f="weeks"><th scope="row">Pregnancy</th><td>32 weeks</td></tr>
-          <tr data-f="weight"><th scope="row">Weight</th><td><s>56 kg</s> <ins>54 kg</ins></td></tr>
-          <tr data-f="bp"><th scope="row">Blood pressure</th><td>148/96 <em>Refer</em></td></tr>
+          <caption class="vh">Form filled from the sentence above</caption>
+          <tbody>
+            <tr><th scope="row">Name</th><td>Sunita</td></tr>
+            <tr><th scope="row">Pregnancy</th><td>32 weeks</td></tr>
+            <tr><th scope="row">Weight</th><td><s>56 kg</s> <ins>54 kg</ins></td></tr>
+            <tr><th scope="row">Blood pressure</th><td>148/96 <em>Refer</em></td></tr>
+            <tr><th scope="row">Haemoglobin</th><td><span>Not said yet</span></td></tr>
+          </tbody>
         </table>
+        <p class="vh" role="status"></p>
       </div>
     </div>
   </div>
@@ -100,7 +107,7 @@
       <p>I like hackathons because they force a decision: what is the smallest thing that would really help someone? I often build with my team, StrawHats, and I sit on the council of the CRCE Rocket Team. This winter I'm an IT intern at VDA Infosolutions. I've also completed all eight grades of Keyboard at Trinity College London.</p>
     </div>
     <dl class="kit">
-      <div><dt>Published</dt><dd><em>A Review and Conceptual Architecture for Responsible Artificial Intelligence</em>, International Journal of Engineering Research &amp; Technology, 2026</dd></div>
+      <div><dt>Published</dt><dd><a href="https://www.ijert.org/a-review-and-conceptual-architecture-for-responsible-artificial-intelligence-ijertv15is020342">A Review and Conceptual Architecture for Responsible Artificial Intelligence</a>, International Journal of Engineering Research &amp; Technology, 2026</dd></div>
       <div><dt>AI and data</dt><dd>LangChain, RAG, Gemini API, ChromaDB, scikit-learn, explainable AI, Pandas, NumPy</dd></div>
       <div><dt>Web and backend</dt><dd>React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase, Firebase</dd></div>
       <div><dt>Languages and tools</dt><dd>Python, JavaScript, C++, SQL, Dart with Flutter, Git, Figma, ESP32</dd></div>

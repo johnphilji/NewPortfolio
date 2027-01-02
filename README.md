@@ -20,9 +20,14 @@ python3 -m http.server 3000
 | Headings, about, contact | `index.html` |
 | Look and layout | `css/style.css` |
 | Résumé page | `resume.html` |
+| ASHA Saathi demo | `js/asha.js`. Its rules are `js/asha-engine.js`, built from the app's own repository |
 | Touch, mouse and finding the key | `js/piano.js`, `js/view.js` |
 | 3D keys and light | `js/scene.js`, drawn on its own thread by `js/worker.js` |
 | Piano sound | `js/sound.js`, recordings in `assets/piano/` |
+
+## Link to one project
+
+Add its name to the address: `johnphilji.github.io/#pyroclass`, `#swarm-ai`, `#secret-santa`, `#hackathon-alert`, `#autotrader-ai`, `#responsible-ai`. Opening a project puts its link in the address bar.
 
 ## Keeping it fast
 

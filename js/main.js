@@ -2,6 +2,7 @@ import { projects, story, noteColors } from './data.js';
 import { down, up, load } from './sound.js';
 import { shade } from './color.js';
 import { piano } from './piano.js';
+import { asha } from './asha.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, poster = matchMedia('(max-width: 900px) and (orientation: portrait)');
@@ -14,6 +15,9 @@ const placeNav = () => {
   if (Math.abs(y - lastY) > 6) { nav.classList.toggle('away', y > lastY && y > 90); lastY = y; }
 };
 addEventListener('scroll', placeNav, { passive: true }); placeNav();
+const places = { asha: 0, work: 0, story: 1, about: 1, contact: 3 }, menu = $$('.nav nav a'); // mark the part of the page you are in
+const here = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) menu.forEach((a, i) => { a.ariaCurrent = i === places[e.target.id] ? 'true' : null; }); }, { rootMargin: '-45% 0px -55%' });
+for (const id of ['top', ...Object.keys(places)]) here.observe($('#' + id));
 
 /* Hero: a piano that only plays when you do. Each note paints the next letter of the name. */
 const letters = $$('.hero h1 b'), typed = "awsedftgyhujkolp;'"; // C4 upwards, like a keyboard laid over your keyboard
@@ -37,27 +41,16 @@ if (!navigator.connection?.saveData) addEventListener('load', () => setTimeout(l
 
 const pressed = new Map();
 addEventListener('keydown', e => {
-  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.('textarea') || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
   const i = e.key.length === 1 ? typed.indexOf(e.key.toLowerCase()) : -1; if (i < 0 || hero.getBoundingClientRect().bottom < 120) return;
   pressed.set(e.code, 60 + i); press(60 + i); keyboard?.down(60 + i);
 });
 const release = code => { const m = pressed.get(code); if (m === undefined) return; pressed.delete(code); up(m); keyboard?.up(m); };
 addEventListener('keyup', e => release(e.code)); addEventListener('blur', () => [...pressed.keys()].forEach(release));
 
-/* ASHA Saathi: the demo sentence, word by word */
-const speech = [['Aaj Sunita ke ghar gayi.', 'name'], ['Battis hafte.', 'weeks'], ['Wajan chhappan kilo,', 'weight'], ['nahi nahi, wajan chauvan kilo.', 'fix'], ['Blood pressure ek sau adtalis bata chhiyanve.', 'bp']];
-const said = $('#said'), visit = $('#visit');
-said.innerHTML = speech.map(([s, f]) => `<span data-s="${f}">${s.split(' ').map(w => `<i>${w}</i>`).join(' ')}</span>`).join(' ');
-async function speak() {
-  visit.classList.add('live'); await wait(400);
-  for (const [, f] of speech) {
-    for (const w of $$(`[data-s="${f}"] i`, said)) { w.classList.add('in'); await wait(170); }
-    const row = $(`tr[data-f="${f === 'fix' ? 'weight' : f}"]`, visit);
-    row.classList.add('in'); if (f === 'fix') row.classList.add('fixed');
-    await wait(380);
-  }
-}
-if (!calm) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); speak(); } }, { threshold: .5 }).observe(visit);
+/* ASHA Saathi: a working piece of the app, fetched when it is nearly on screen */
+const visit = $('#visit');
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); asha(visit, calm).catch(() => {}); } }, { rootMargin: '700px' }).observe(visit);
 
 /* Work: one octave. White keys open a project, black keys only play. On a phone, a small keyboard picks a card and you can swipe between them. */
 const WHITE = [60, 62, 64, 65, 67, 69, 71], SHARP = { C: 61, D: 63, F: 66, G: 68, A: 70 }, phone = matchMedia('(max-width: 900px)');
@@ -90,13 +83,21 @@ const slots = $$('.slot', keys), picks = $$('.w', mini), show = i => {
   slots.forEach((s, n) => { s.classList.toggle('open', n === i); $('.cap', s).setAttribute('aria-expanded', n === i); });
   picks.forEach((w, n) => { w.classList.toggle('on', n === i); w.setAttribute('aria-pressed', n === i); });
 };
-show(phone.matches ? 0 : 1);
+const slug = p => p.name.toLowerCase().replaceAll(' ', '-');
+const share = i => { try { history.replaceState(null, '', '#' + slug(projects[i])); } catch { /* some browsers limit how often */ } }; // the address bar always holds a link to the open project
+const slide = (i, behavior) => { const c = $('.white', slots[i]); keys.scrollTo({ left: c.offsetLeft - (keys.clientWidth - c.offsetWidth) / 2, behavior }); };
+const fromLink = () => { // johnphilji.github.io/#pyroclass opens that project
+  const i = projects.findIndex(p => '#' + slug(p) === location.hash); if (i < 0) return false;
+  show(i); if (phone.matches) slide(i, 'instant'); $('#work').scrollIntoView({ behavior: 'instant' }); return true;
+};
+addEventListener('hashchange', fromLink);
+if (!fromLink()) show(phone.matches ? 0 : 1);
 const sound = el => { const i = +el.dataset.i, m = WHITE[i]; down(m); setTimeout(up, 700, m); light(el, projects[i].color); };
 for (const b of [...$$('.cap', keys), ...picks]) {
   let heard = false; b.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { heard = true; sound(b); } }); // a mouse hears the note at once, a finger might still be scrolling
   b.addEventListener('click', () => {
     if (!heard) sound(b); heard = false; const i = +b.dataset.i;
-    if (phone.matches) { const c = $('.white', slots[i]); keys.scrollTo({ left: c.offsetLeft - (keys.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } else show(i);
+    share(i); if (phone.matches) slide(i, calm ? 'instant' : 'smooth'); else show(i);
   });
 }
 let settling; keys.addEventListener('scroll', () => { if (!phone.matches) return; cancelAnimationFrame(settling); settling = requestAnimationFrame(() => {
