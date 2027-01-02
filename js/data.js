@@ -9,7 +9,7 @@ export const projects = [
     img: 'pyroclass.svg', alt: 'Dots across India, each one a satellite heat detection, dense along the north-east and central forests', fit: 'whole', links: [['Code', gh + 'SAnto-spec/pyroclass']] },
   { note: 'D', name: 'Swarm AI', color: '#ffd21f', line: 'Six agents that read the rulebook',
     text: 'Watches RBI, SEBI and MCA for new circulars, compares each one with company policy, and reports which departments it affects.',
-    by: 'Team, SunHacks 2K26. I worked on the agent pipeline, the dashboard and the email reports', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
+    by: 'Team, <b>5th at SunHacks 2K26</b>. I worked on the agent pipeline, the dashboard and the email reports', tech: 'LangChain, ChromaDB, FastAPI, Next.js',
     img: 'swarm.webp', alt: 'Swarm AI landing page: The swarm is watching', links: [['Code', gh + 'armaan-syed/Swarm_AI']] },
   { note: 'E', name: 'Secret Santa', color: '#7fd0ff', line: 'A fair draw for a big family',
     text: 'Cousins join on their phones, the host shakes a snow globe, and everyone gets a match that only they can see.',
@@ -36,7 +36,7 @@ export const projects = [
 export const story = [
   { when: 'Aug 2024', what: 'Starts computer engineering', more: 'Fr. Conceicao Rodrigues College of Engineering', step: 0 },
   { when: 'Sept 2025', what: 'Joins the Rocket Team council', more: 'Later runs “Simulate Life on Mars”', step: 2 },
-  { when: 'Apr 2026', what: '5th at SunHacks 2K26', more: 'National agentic AI hackathon, Nashik', step: 5, color: '#e8590c' },
+  { when: 'Apr 2026', what: '5th at SunHacks 2K26', more: 'With Swarm AI, at a national agentic AI hackathon in Nashik', step: 5, color: '#e8590c' },
   { when: '2026', what: 'Publishes on responsible AI', more: 'IJERT', step: 4, color: '#3454e6' },
   { when: 'Oct 2026', what: 'Google Cloud certificate', more: 'Cloud Career Launchpad', step: 3 },
   { when: 'Dec 2026', what: 'Wispr Flow hackathon finale, solo', more: 'With Scaler. Top 500 teams, from about 1,00,000 registrations', step: 8, color: '#0a7a4c' },
